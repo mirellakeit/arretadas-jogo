@@ -1,0 +1,28 @@
+{
+  "id": "r2-primo",
+  "rodada": "round2",
+  "ordem": 3,
+  "tipo": "encontro",
+  "inimigo": "primo",
+  "contexto": "Grupo da família · foto do seu trabalho",
+  "respostas": [
+    {
+      "texto": "Agradecer e explicar, com leveza, que você não precisa de proteção",
+      "efeitos": { "bemEstar": 5, "redeApoio": -5 },
+      "agenda": { "eco": "r3-luiza-almoco", "apos": 3 },
+      "resultado": "O clima do grupo azeda, mas você se posiciona."
+    },
+    {
+      "texto": "Responder “obrigada!” e seguir",
+      "efeitos": { "bemEstar": -5, "redeApoio": 5 },
+      "agenda": { "eco": "r3-luiza-almoco", "apos": 3 },
+      "resultado": "O comentário fica no ar e volta depois."
+    },
+    {
+      "texto": "Responder com humor: “se for pesada, eu levanto”",
+      "efeitos": { "bemEstar": 5, "redeApoio": 5 },
+      "agenda": { "eco": "r3-luiza-almoco", "apos": 3 },
+      "resultado": "A conversa parece resolvida. O incômodo não aparece para ninguém."
+    }
+  ]
+}

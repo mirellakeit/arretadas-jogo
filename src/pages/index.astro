@@ -1,0 +1,36 @@
+---
+// Página única do jogo. O conteúdo (fases, inimigos, etc.) fica em src/data/.
+import '../styles/jogo.css';
+---
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Protótipo · jogo sobre misoginia digital</title>
+  </head>
+  <body>
+    <header class="topo">
+      <h1>Protótipo do jogo</h1>
+      <button id="btn-pausa" type="button">Pausar</button>
+    </header>
+
+    <main class="jogo">
+      <section id="barras" class="barras" aria-label="Barras do jogo"></section>
+      <section id="cena" class="cena" aria-live="polite"></section>
+      <aside id="diario" class="diario" aria-label="Diário de termos"></aside>
+    </main>
+
+    <dialog id="pausa">
+      <h2>Pausa</h2>
+      <p>Você pode parar quando quiser. Nada é perdido.</p>
+      <button id="pausa-continuar" type="button">Continuar</button>
+      <button id="pausa-recomecar" type="button">Recomeçar</button>
+      <p>Se precisar de apoio agora: <span>[inserir canais de ajuda]</span></p>
+    </dialog>
+
+    <script>
+      import '../game/main.js';
+    </script>
+  </body>
+</html>

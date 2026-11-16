@@ -1,0 +1,37 @@
+{
+  "id": "r3-luiza-almoco",
+  "rodada": "round3",
+  "ordem": 0,
+  "tipo": "conversa",
+  "agendada": true,
+  "amiga": "luiza",
+  "contexto": "Almoço de domingo, em família",
+  "fala": "Eu disse que quero aprender programação. Ele respondeu que é difícil e a mesa riu.",
+  "termoCorreto": "sexismo",
+  "opcoes": [
+    {
+      "tipo": "ouvir",
+      "texto": "Ouvir e perguntar o que ela sente",
+      "coracao": 10,
+      "efeitos": { "bemEstar": -2 },
+      "resultado": "Ela conta que ficou com vergonha, mas ainda quer aprender."
+    },
+    {
+      "tipo": "dar_nome",
+      "termo": "sexismo",
+      "texto": "Nomear: isso é sexismo, e não brincadeira",
+      "coracao": 5,
+      "efeitos": { "bemEstar": -2 },
+      "resultado": "Ela sorri. Pela primeira vez na mesa, alguém disse em voz alta o que estava acontecendo.",
+      "resultadoErro": "Ela responde: “não acho que se encaixe, mas obrigada.”"
+    },
+    {
+      "tipo": "agir_junto",
+      "texto": "Agir junto: oferecer um curso de programação para ela",
+      "exigeProva": false,
+      "coracao": 15,
+      "efeitos": { "bemEstar": -3, "redeApoio": 5 },
+      "resultado": "Ela aceita, e você combina a primeira aula."
+    }
+  ]
+}

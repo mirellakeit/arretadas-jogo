@@ -1,0 +1,32 @@
+[
+  {
+    "id": "ana",
+    "nome": "Ana",
+    "coracaoInicial": 50,
+    "avatar": "/imagens/personagens/ana.svg",
+    "epilogo": {
+      "alto": "Ana voltou a participar das reuniões e manda uma mensagem toda manhã.",
+      "baixo": "Ana se afastou dos grupos e parou de responder às mensagens."
+    }
+  },
+  {
+    "id": "bia",
+    "nome": "Bia",
+    "coracaoInicial": 50,
+    "avatar": "/imagens/personagens/bia.svg",
+    "epilogo": {
+      "alto": "Bia entrou de novo nas partidas, com o time que ela escolheu.",
+      "baixo": "Bia saiu do jogo e não quer mais falar sobre isso."
+    }
+  },
+  {
+    "id": "luiza",
+    "nome": "Luiza",
+    "coracaoInicial": 50,
+    "avatar": "/imagens/personagens/luiza.svg",
+    "epilogo": {
+      "alto": "Luiza, de 13 anos, está fazendo o primeiro programa dela, e pergunta se você pode ensinar.",
+      "baixo": "Luiza perdeu a vontade de mostrar o que faz para a família."
+    }
+  }
+]

@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="800" height="500">
+  <rect width="800" height="500" fill="#3a2b3f"/>
+  <rect x="40" y="40" width="720" height="420" rx="18" fill="none" stroke="#ffffff55" stroke-width="3" stroke-dasharray="12 10"/>
+  <text x="400" y="230" text-anchor="middle" font-family="system-ui, sans-serif" font-size="34" fill="#ffffffcc">Lobby de jogo</text>
+  <text x="400" y="278" text-anchor="middle" font-family="system-ui, sans-serif" font-size="18" fill="#ffffff88">imagem de exemplo · troque este arquivo</text>
+</svg>

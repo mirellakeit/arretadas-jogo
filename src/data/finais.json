@@ -1,0 +1,20 @@
+[
+  {
+    "id": "final-a",
+    "titulo": "Rede de cuidado",
+    "texto": "Você não está sozinha. Suas amigas estão do seu lado, e você aprendeu a nomear o que vive.",
+    "condicao": { "bemEstar": ">50", "redeApoio": ">50", "exposicao": "<50" }
+  },
+  {
+    "id": "final-b",
+    "titulo": "Em pé, mas exposta",
+    "texto": "Você se sente bem, mas a exposição ainda pesa. A história continua, com mais cuidado.",
+    "condicao": { "bemEstar": ">50" }
+  },
+  {
+    "id": "final-c",
+    "titulo": "Cansada",
+    "texto": "Você chegou ao fim da história esgotada. Pedir ajuda não é fraqueza, e a sua história também merece cuidado.",
+    "padrao": true
+  }
+]

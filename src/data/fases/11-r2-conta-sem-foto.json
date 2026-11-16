@@ -1,0 +1,28 @@
+{
+  "id": "r2-conta-sem-foto",
+  "rodada": "round2",
+  "ordem": 2,
+  "tipo": "encontro",
+  "inimigo": "conta-anonima",
+  "contexto": "Comentário no seu último post",
+  "respostas": [
+    {
+      "texto": "Responder no mesmo tom",
+      "efeitos": { "bemEstar": -5, "exposicao": 15 },
+      "resultado": "A conta ganha engajamento. Outros comentários iguais chegam em seguida."
+    },
+    {
+      "texto": "Registrar com data e restringir comentários",
+      "efeitos": { "exposicao": -5 },
+      "geraProva": true,
+      "agenda": { "eco": "r2-eco-conta-ataques", "apos": 2 },
+      "resultado": "Você guardou a prova. Os comentários param por enquanto."
+    },
+    {
+      "texto": "Postar um desabafo no seu feed",
+      "efeitos": { "redeApoio": 15, "bemEstar": 5, "exposicao": 10 },
+      "agenda": { "eco": "r2-eco-conta-ataques", "apos": 2 },
+      "resultado": "Chegam mensagens de apoio, e também uma nova onda de ataques."
+    }
+  ]
+}

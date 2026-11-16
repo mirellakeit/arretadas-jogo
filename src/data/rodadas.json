@@ -1,0 +1,19 @@
+[
+  {
+    "id": "round1",
+    "nome": "Round 1 · Reconhecer",
+    "visiveis": ["conhecimento"],
+    "fim": { "conhecimento": 10 },
+    "ciclo": false
+  },
+  {
+    "id": "round2",
+    "nome": "Round 2 · Reagir",
+    "visiveis": ["bemEstar", "redeApoio", "exposicao"]
+  },
+  {
+    "id": "round3",
+    "nome": "Round 3 · Cuidar",
+    "visiveis": ["coracoes", "bemEstar"]
+  }
+]

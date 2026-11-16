@@ -1,0 +1,17 @@
+{
+  "id": "r1-gaslighting",
+  "rodada": "round1",
+  "ordem": 1,
+  "tipo": "diagnostica",
+  "contexto": "DM privada",
+  "imagem": "",
+  "estimulo": "“Você tá surtando à toa, ninguém disse isso, para de inventar.”",
+  "termoCorreto": "gaslighting",
+  "opcoes": [
+    "mansplaining",
+    "gaslighting",
+    "redpill",
+    "sexismo"
+  ],
+  "explicacaoErro": "Aqui a pessoa tenta fazer você duvidar do que viu. Esse padrão tem nome. A mesma situação volta mais tarde."
+}

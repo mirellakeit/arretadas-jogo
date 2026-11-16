@@ -1,0 +1,26 @@
+{
+  "gaslighting": {
+    "nome": "Gaslighting",
+    "definicao": "Fazer alguém duvidar da própria percepção da realidade."
+  },
+  "mansplaining": {
+    "nome": "Mansplaining",
+    "definicao": "Explicar algo a uma mulher como se ela não entendesse, mesmo quando ela domina o assunto."
+  },
+  "manterrupting": {
+    "nome": "Manterrupting",
+    "definicao": "Um homem interromper uma mulher repetidamente numa conversa."
+  },
+  "sexismo": {
+    "nome": "Sexismo",
+    "definicao": "Tratar pessoas de forma desigual ou hostil por causa do gênero."
+  },
+  "estereotipo": {
+    "nome": "Estereótipo",
+    "definicao": "Reduzir alguém às características que se imagina que o grupo dela tenha."
+  },
+  "redpill": {
+    "nome": "Redpill",
+    "definicao": "Termo usado em comunidades misóginas para uma suposta 'revelação' de que mulheres são inferiores. Costuma servir para justificar hostilidade."
+  }
+}

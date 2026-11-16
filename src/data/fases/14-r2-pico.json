@@ -1,0 +1,25 @@
+{
+  "id": "r2-pico",
+  "rodada": "round2",
+  "ordem": 5,
+  "tipo": "encontro",
+  "inimigo": "conta-grande",
+  "contexto": "Citação do seu post · 4 mil curtidas em 1 hora",
+  "respostas": [
+    {
+      "texto": "Silenciar a conta e usar a pausa para respirar",
+      "efeitos": { "bemEstar": 10, "redeApoio": -5 },
+      "resultado": "A conta sai da sua vista, mas o print continua circulando."
+    },
+    {
+      "texto": "Pedir que uma amiga com mais seguidores fale por você",
+      "efeitos": { "redeApoio": 15, "exposicao": 15, "coracoes": { "ana": -10 } },
+      "resultado": "Sua amiga responde por você, e o peso sai de você por um momento. Ela sente o impacto."
+    },
+    {
+      "texto": "Responder com um meme",
+      "efeitos": { "bemEstar": 10, "exposicao": 20, "redeApoio": 5 },
+      "resultado": "Você vira meme. A repercussão é grande, e nem todo mundo está do seu lado."
+    }
+  ]
+}

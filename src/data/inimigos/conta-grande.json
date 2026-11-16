@@ -1,0 +1,9 @@
+{
+  "id": "conta-grande",
+  "nome": "Perfil com 40 mil seguidores",
+  "handle": "@perfil.grande",
+  "curtidas": 4000,
+  "canal": "citação do seu post",
+  "avatar": "/imagens/personagens/conta.svg",
+  "comentario": "Olha o que essa aí disse."
+}

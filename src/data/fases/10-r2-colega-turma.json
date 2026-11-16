@@ -1,0 +1,26 @@
+{
+  "id": "r2-colega-turma",
+  "rodada": "round2",
+  "ordem": 1,
+  "tipo": "encontro",
+  "inimigo": "colega-turma",
+  "contexto": "Seu post sobre um projeto da turma",
+  "respostas": [
+    {
+      "texto": "Perguntar em público, com calma: “qual é a graça?”",
+      "efeitos": { "bemEstar": 5, "exposicao": 10 },
+      "resultado": "A turma toma partido. Você ganha voz, mas fica mais exposta."
+    },
+    {
+      "texto": "Chamar no privado",
+      "efeitos": {},
+      "agenda": { "eco": "r2-eco-colega-print", "apos": 2 },
+      "resultado": "Você resolveu em particular. O resultado ainda não aparece."
+    },
+    {
+      "texto": "Deixar a amiga que já respondeu falar por você",
+      "efeitos": { "redeApoio": 10, "bemEstar": -5 },
+      "resultado": "Alguém respondeu por você. Você se sente menos sozinha, mas também menos dona da conversa."
+    }
+  ]
+}
