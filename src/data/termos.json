@@ -1,26 +1,50 @@
 {
   "gaslighting": {
     "nome": "Gaslighting",
-    "definicao": "Fazer alguém duvidar da própria percepção da realidade."
+    "definicao": "Manipulação emocional que tenta fazer uma mulher duvidar da própria memória, percepção ou sanidade, negando o que aconteceu ou dizendo que ela está exagerando.",
+    "exemplo": {
+      "fala": "“Você está agindo como uma louca.”",
+      "contexto": "Ao ouvir repetidamente que os fatos não aconteceram, a pessoa começa a duvidar do que viveu."
+    }
   },
   "mansplaining": {
     "nome": "Mansplaining",
-    "definicao": "Explicar algo a uma mulher como se ela não entendesse, mesmo quando ela domina o assunto."
+    "definicao": "Explicar algo a uma mulher de forma condescendente, supondo que ela não entende o assunto, mesmo quando ela já o domina.",
+    "exemplo": {
+      "fala": "“Deixa que eu explico, você não entende disso.”",
+      "contexto": "Durante uma reunião, um homem explica o básico de um assunto a uma colega que já domina o tema, ignorando o que ela acabou de dizer."
+    }
   },
   "manterrupting": {
     "nome": "Manterrupting",
-    "definicao": "Um homem interromper uma mulher repetidamente numa conversa."
+    "definicao": "Interromper repetidamente uma mulher, impedindo que ela conclua o que está dizendo ou participe da conversa em igualdade.",
+    "exemplo": {
+      "fala": "“Espera, deixa eu falar.”",
+      "contexto": "Em uma reunião, um colega interrompe a fala de uma mulher repetidamente e toma a palavra antes que ela consiga concluir."
+    }
   },
   "sexismo": {
     "nome": "Sexismo",
-    "definicao": "Tratar pessoas de forma desigual ou hostil por causa do gênero."
+    "definicao": "Preconceito ou discriminação baseada no gênero, que desvaloriza ou limita uma pessoa por ser mulher.",
+    "exemplo": {
+      "fala": "“Mulher não sabe jogar.”",
+      "contexto": "A fala desqualifica a jogadora por ser mulher, em vez de considerar suas habilidades."
+    }
   },
   "estereotipo": {
     "nome": "Estereótipo",
-    "definicao": "Reduzir alguém às características que se imagina que o grupo dela tenha."
+    "definicao": "Ideia generalizada sobre como as pessoas de determinado grupo seriam, usada para julgar alguém sem considerar quem ela é.",
+    "exemplo": {
+      "fala": "“Ela não entende de tecnologia; mulheres não levam jeito para isso.”",
+      "contexto": "A pessoa é julgada por uma generalização sobre o grupo, e não pelo que sabe ou faz."
+    }
   },
   "redpill": {
     "nome": "Redpill",
-    "definicao": "Termo usado em comunidades misóginas para uma suposta 'revelação' de que mulheres são inferiores. Costuma servir para justificar hostilidade."
+    "definicao": "Termo usado em comunidades misóginas para apresentar como uma suposta “revelação” a ideia de que mulheres são inferiores, justificando hostilidade contra elas.",
+    "exemplo": {
+      "fala": "“Agora que acordei, sei que mulheres são inferiores.”",
+      "contexto": "Em um fórum, alguém usa a ideia de estar “desperto” para justificar hostilidade contra mulheres."
+    }
   }
 }

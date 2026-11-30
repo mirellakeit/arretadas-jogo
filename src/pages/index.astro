@@ -1,25 +1,119 @@
 ---
 // Página única do jogo. O conteúdo (fases, inimigos, etc.) fica em src/data/.
 import '../styles/jogo.css';
+import computador from '../assets/computador.svg';
+import iconeDiario from '../assets/icones/diario.svg';
+import iconeOpcoes from '../assets/icones/opcoes.svg';
+import logoArretadas from '../assets/logo_arretadas.svg';
 ---
 <!doctype html>
 <html lang="pt-BR">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Nunito+Sans:opsz,wght@6..12,400..900&display=swap"
+      rel="stylesheet"
+    />
     <title>Protótipo · jogo sobre misoginia digital</title>
   </head>
   <body>
     <header class="topo">
-      <h1>Protótipo do jogo</h1>
-      <button id="btn-pausa" type="button">Pausar</button>
+      <button id="btn-menu" type="button" aria-label="Abrir menu" aria-haspopup="dialog" aria-controls="menu-lateral" aria-expanded="false">
+        <img src={iconeOpcoes.src} alt="" />
+      </button>
+      <h1><img class="logo-arretadas" src={logoArretadas.src} alt="Arretadas em rede" /></h1>
+        <button
+          id="btn-diario"
+          type="button"
+          aria-label="Abrir glossário"
+          aria-haspopup="dialog"
+          aria-controls="diario"
+          aria-expanded="false"
+        >
+          <img src={iconeDiario.src} alt="" />
+        </button>
     </header>
 
     <main class="jogo">
+      <h2 id="rodada-nome" class="rodada-nome"></h2>
       <section id="barras" class="barras" aria-label="Barras do jogo"></section>
       <section id="cena" class="cena" aria-live="polite"></section>
-      <aside id="diario" class="diario" aria-label="Diário de termos"></aside>
+      <section id="progresso-fases" class="progresso-fases" aria-label="Progresso da rodada"></section>
+      <section id="opcoes" class="opcoes" aria-label="Opções da fase"></section>
     </main>
+
+    <dialog id="menu-lateral" class="menu-lateral" aria-labelledby="menu-titulo">
+      <div class="menu-corpo">
+      <div class="menu-cabecalho">
+        <img class="menu-logo" src={logoArretadas.src} alt="Arretadas em rede" />
+        <h2 id="menu-titulo" class="visualmente-oculto">Configurações</h2>
+        <button id="menu-fechar" type="button" aria-label="Fechar menu">
+          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+            <path d="M6 6l12 12M18 6L6 18"></path>
+          </svg>
+        </button>
+      </div>
+      <img class="menu-ilustracao" src={computador.src} alt="" aria-hidden="true" />
+      <div class="menu-acoes">
+        <button id="menu-pausar" class="menu-acao menu-acao-principal" type="button">Pausar</button>
+        <button id="menu-recomecar" class="menu-acao menu-acao-secundaria" type="button">Recomeçar</button>
+        <button id="menu-creditos" class="menu-acao menu-acao-terciaria" type="button">Créditos</button>
+      </div>
+      </div>
+    </dialog>
+
+    <dialog id="diario" class="diario" aria-labelledby="diario-titulo">
+      <header class="diario-cabecalho">
+        <button id="diario-menu" type="button" aria-label="Abrir menu" aria-haspopup="dialog" aria-controls="menu-lateral" aria-expanded="false">
+          <img src={iconeOpcoes.src} alt="" />
+        </button>
+        <img class="diario-logo" src={logoArretadas.src} alt="Arretadas em rede" />
+        <button id="diario-fechar" type="button" aria-label="Voltar ao jogo">
+          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+            <path d="M9 14 4 9l5-5M4 9h9a6 6 0 0 1 0 12h-2"></path>
+          </svg>
+        </button>
+      </header>
+      <h2 id="diario-titulo">GLOSSÁRIO</h2>
+      <div id="diario-termos" aria-label="Termos do glossário">
+        <p class="vazio">Nenhum termo ainda.</p>
+      </div>
+    </dialog>
+
+    <dialog id="creditos" class="creditos" aria-labelledby="creditos-titulo">
+      <header class="creditos-cabecalho">
+        <button id="creditos-menu" type="button" aria-label="Abrir menu" aria-haspopup="dialog" aria-controls="menu-lateral" aria-expanded="false">
+          <img src={iconeOpcoes.src} alt="" />
+        </button>
+        <img class="diario-logo" src={logoArretadas.src} alt="Arretadas em rede" />
+        <button id="creditos-fechar" type="button" aria-label="Voltar">
+          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+            <path d="M9 14 4 9l5-5M4 9h9a6 6 0 0 1 0 12h-2"></path>
+          </svg>
+        </button>
+      </header>
+      <section class="creditos-lista" aria-label="Equipe do projeto">
+        <ul>
+          <li><strong>Vitória de Souza</strong><span>Design Visual</span></li>
+          <li><strong>Marianna Isis</strong><span>Design Visual</span></li>
+          <li><strong>Nicole Facciutto</strong><span>Design Visual</span></li>
+          <li><strong>Mirella Farben</strong><span>Desenvolvimento</span></li>
+          <li><strong>Professor Henrique Pequeno</strong><span>Orientação no Desenvolvimento</span></li>
+          <li><strong>Professora Inga Saboia</strong><span>Orientação no Design UX/UI</span></li>
+          <li><strong>Professor Natal Anacleto</strong><span>Orientação no Design UX/UI</span></li>
+        </ul>
+      </section>
+      <a
+        class="creditos-link"
+        href="https://github.com/mirellakeit/arretadas-jogo"
+        target="_blank"
+        rel="noopener noreferrer"
+      >Conheça o Arretadas em Rede!</a>
+      <h2 id="creditos-titulo">CRÉDITOS</h2>
+    </dialog>
 
     <dialog id="pausa">
       <h2>Pausa</h2>

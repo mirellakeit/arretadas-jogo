@@ -2,6 +2,10 @@
 // TELA DO JOGO: desenha a cena, as barras e o diário, e chama o motor quando a jogadora escolhe.
 // Se quiser mudar o que aparece na tela, mexa aqui. Se quiser mudar as regras, veja motor.js.
 import { conteudo } from './conteudo.js';
+import iconeBemEstar from '../assets/icones/bem-estar.svg';
+import iconeExposicao from '../assets/icones/exposicao.svg';
+import iconeRede from '../assets/icones/rede-de-apoio.svg';
+import ilustracaoInicial from '../assets/ilustracao.svg';
 import {
   criarEstado, iniciarRodada, proximaFase, rodadaAtual,
   responderDiagnostica, respostasDaFase, responderFase,
@@ -10,18 +14,22 @@ import {
 import { salvarJogo, carregarJogo } from './salvamento.js';
 
 const CHAVE_SAVE = 'prototipo-misoginia-v1';
-const ROTULOS_BARRAS = {
-  conhecimento: 'Conhecimento',
-  bemEstar: 'Bem-estar',
-  redeApoio: 'Rede de apoio',
-  exposicao: 'Exposição',
-};
 const ROTULOS_TIPO_CONVERSA = { ouvir: 'Ouvir', dar_nome: 'Dar nome', agir_junto: 'Agir junto' };
 
 const $ = (id) => document.getElementById(id);
 const cena = $('cena');
 const barras = $('barras');
-const diario = $('diario');
+const progressoFases = $('progresso-fases');
+const opcoes = $('opcoes');
+const rodadaNome = $('rodada-nome');
+const diario = $('diario-termos');
+const dialogoDiario = $('diario');
+const botaoDiario = $('btn-diario');
+const dialogoMenu = $('menu-lateral');
+const botaoMenu = $('btn-menu');
+const botaoMenuDiario = $('diario-menu');
+const botaoMenuCreditos = $('creditos-menu');
+const dialogoCreditos = $('creditos');
 
 let estado = null;        // estado do jogo (ver motor.js)
 let fase = null;          // fase que está na tela
@@ -69,20 +77,38 @@ function carregar() {
 
 // ---------- fluxo ----------
 function mostrarAviso() {
+  document.querySelector('.jogo').classList.add('estado-inicial');
+  barras.innerHTML = '';
+  progressoFases.innerHTML = '';
+  opcoes.innerHTML = '';
+  rodadaNome.textContent = '';
   cena.innerHTML = '';
+  const comecarBtn = criar('button', { type: 'button', class: 'botao-inicial' }, 'Começar');
+  comecarBtn.addEventListener('click', comecar);
   cena.append(
-    criar('h2', {}, 'Antes de começar'),
-    criar('p', {}, 'Esta história fala de assédio e violência de gênero online. Você pode pausar a qualquer momento e recomeçar quando quiser.'),
-    botao('Começar', comecar),
+    criar('h2', { class: 'titulo-inicial' }, 'Arretadas em rede'),
+    criar('img', {
+      class: 'ilustracao-inicial',
+      src: ilustracaoInicial.src,
+      alt: 'Ilustração de uma mulher cercada por elementos gráficos coloridos',
+    }),
+    criar('p', { class: 'texto-inicial' }, 'Uma jornada para reconhecer a misoginia e fortalecer redes de apoio.'),
+    criar('p', { class: 'aviso-inicial' }, 'Esta história aborda assédio e violência de gênero online. Você pode pausar a qualquer momento.'),
+    comecarBtn,
   );
+  $('menu-pausar').disabled = true;
+  $('menu-recomecar').disabled = true;
 }
 
 function comecar() {
+  document.querySelector('.jogo').classList.remove('estado-inicial');
   estado = criarEstado(conteudo);
   iniciarRodada(conteudo, estado);
   fase = null;
   resolvida = true;
   duplaEscolhida = null;
+  $('menu-pausar').disabled = false;
+  $('menu-recomecar').disabled = false;
   mostrarFase();
 }
 
@@ -96,24 +122,79 @@ function mostrarFase() {
   salvar();
   renderBarras();
   renderDiario();
+  renderProgressoFases();
   renderFase();
 }
 
 // Mostra o resultado da escolha, trava os botões e oferece "Continuar".
 function resolverFase(textoDoResultado) {
-  cena.querySelectorAll('button.opcao').forEach((b) => (b.disabled = true));
+  opcoes.querySelectorAll('button.opcao').forEach((b) => (b.disabled = true));
   resolvida = true;
+  renderDiario();
   salvar();
   renderBarras();
-  cena.append(criar('p', { class: 'feedback', role: 'status' }, textoDoResultado ?? ''));
-  cena.append(botao('Continuar', mostrarFase));
+  opcoes.append(criar('p', { class: 'feedback', role: 'status' }, textoDoResultado ?? ''));
+  opcoes.append(botao('Continuar', mostrarFase));
 }
 
 function renderFase() {
   cena.innerHTML = '';
+  opcoes.innerHTML = '';
+  const rodada = rodadaAtual(conteudo, estado);
+  atualizarNomeRodada(rodada);
   if (fase.tipo === 'diagnostica') return renderDiagnostica();
   if (fase.tipo === 'conversa') return renderConversa();
   return renderEncontro();
+}
+
+function atualizarNomeRodada(rodada) {
+  if (!rodada) {
+    rodadaNome.textContent = '';
+    return;
+  }
+  const numero = estado.rodadaIndex + 1;
+  const titulo = numero === 1
+    ? 'Identificando misoginia'
+    : rodada.nome.split('·').pop().trim();
+  rodadaNome.textContent = `ROUND ${numero}\n${titulo}`;
+}
+
+function renderProgressoFases() {
+  progressoFases.innerHTML = '';
+  const rodada = rodadaAtual(conteudo, estado);
+  if (!rodada) return;
+
+  const fases = conteudo.fases
+    .filter((item) => item.rodada === rodada.id && !item.agendada)
+    .sort((a, b) => a.ordem - b.ordem);
+  if (fases.length === 0) return;
+
+  const posicao = fases.findIndex((item) => item.id === fase.id);
+  const atual = posicao >= 0
+    ? posicao + 1
+    : Math.max(1, fases.length - estado.fila.length);
+  const marcadores = fases.map((_, indice) => {
+    const numero = indice + 1;
+    const estadoMarcador = numero < atual
+      ? 'concluida'
+      : numero === atual
+        ? 'atual'
+        : 'pendente';
+    return criar('span', {
+      class: `marcador-fase marcador-fase-${estadoMarcador}`,
+      'aria-hidden': 'true',
+    });
+  });
+  const trilha = criar('div', {
+    class: 'marcadores-fases',
+    role: 'progressbar',
+    'aria-label': 'Progresso da rodada',
+    'aria-valuemin': '1',
+    'aria-valuemax': String(fases.length),
+    'aria-valuenow': String(atual),
+    'aria-valuetext': `Fase ${atual} de ${fases.length}`,
+  }, null, marcadores);
+  progressoFases.append(trilha);
 }
 
 function cabecalhoDaCena(contexto, imagem) {
@@ -125,9 +206,9 @@ function cabecalhoDaCena(contexto, imagem) {
 function renderDiagnostica() {
   cabecalhoDaCena(fase.contexto, fase.imagem);
   cena.append(criar('blockquote', { class: 'estimulo' }, fase.estimulo));
-  cena.append(criar('p', { class: 'pergunta' }, 'Qual termo descreve essa situação?'));
+  opcoes.append(criar('p', { class: 'pergunta' }, 'Qual termo descreve essa situação?'));
   for (const termo of fase.opcoes) {
-    cena.append(botao(nomeDoTermo(termo), () => onDiagnostica(termo)));
+    opcoes.append(botao(nomeDoTermo(termo), () => onDiagnostica(termo)));
   }
 }
 
@@ -157,9 +238,9 @@ function renderEncontro() {
 
   // Fase dupla: primeiro a jogadora nomeia o padrão, depois escolhe a reação.
   if (fase.dupla && !duplaEscolhida) {
-    cena.append(criar('p', { class: 'pergunta' }, fase.dupla.pergunta));
+    opcoes.append(criar('p', { class: 'pergunta' }, fase.dupla.pergunta));
     for (const termo of fase.dupla.opcoes) {
-      cena.append(botao(nomeDoTermo(termo), () => {
+      opcoes.append(botao(nomeDoTermo(termo), () => {
         duplaEscolhida = termo;
         renderFase();
       }));
@@ -168,7 +249,7 @@ function renderEncontro() {
   }
 
   for (const resposta of respostasDaFase(fase, duplaEscolhida)) {
-    cena.append(botao(resposta.texto, () => onResposta(resposta), !podeEscolher(estado, resposta)));
+    opcoes.append(botao(resposta.texto, () => onResposta(resposta), !podeEscolher(estado, resposta)));
   }
 }
 
@@ -190,7 +271,7 @@ function renderConversa() {
   ]));
   for (const opcao of fase.opcoes) {
     const rotulo = `${ROTULOS_TIPO_CONVERSA[opcao.tipo] ?? ''}: ${opcao.texto}`;
-    cena.append(botao(rotulo, () => onConversa(opcao), !podeEscolher(estado, opcao)));
+    opcoes.append(botao(rotulo, () => onConversa(opcao), !podeEscolher(estado, opcao)));
   }
 }
 
@@ -200,46 +281,72 @@ function onConversa(opcao) {
 }
 
 // --- barras, diário e final ---
-function barra(rotulo, valor) {
-  const pct = Math.round(Math.max(0, Math.min(100, valor)));
-  barras.append(criar('div', { class: 'barra' }, null, [
-    criar('div', { class: 'barra-cabecalho' }, null, [
-      criar('span', { class: 'barra-rotulo' }, rotulo),
-      criar('span', { class: 'barra-valor' }, `${pct}%`),
-    ]),
-    criar('div', { class: 'trilha' }, null, [
-      criar('div', { class: 'preenchimento', style: `width:${pct}%` }),
-    ]),
-  ]));
+function criarIndicadores() {
+  const indicadores = [
+    { chave: 'bemEstar', rotulo: 'Bem-estar', valor: estado.bemEstar, imagem: iconeBemEstar },
+    { chave: 'redeApoio', rotulo: 'Rede de apoio', valor: estado.redeApoio, imagem: iconeRede },
+    { chave: 'exposicao', rotulo: 'Exposição', valor: estado.exposicao, imagem: iconeExposicao },
+  ];
+
+  return criar('div', { class: 'indicadores', 'aria-label': 'Indicadores do jogo' }, null,
+    indicadores
+      .map(({ chave, rotulo, valor, imagem }) => {
+        const percentual = Math.round(Math.max(0, Math.min(100, valor)));
+        return criar('span', {
+          class: 'indicador',
+          title: `${rotulo}: ${percentual}%`,
+        }, null, [
+          criar('img', {
+            class: 'indicador-icone',
+            src: imagem.src,
+            alt: '',
+            'aria-hidden': 'true',
+          }),
+          criar('span', {
+            class: 'indicador-trilha',
+            role: 'progressbar',
+            'aria-label': rotulo,
+            'aria-valuemin': '0',
+            'aria-valuemax': '100',
+            'aria-valuenow': String(percentual),
+          }, null, [
+            criar('span', {
+              class: 'indicador-preenchido',
+              style: `width:${percentual}%`,
+            }),
+          ]),
+        ]);
+      }),
+  );
 }
 
-// Cada rodada mostra só as barras dela (campo "visiveis" em rodadas.json).
 function renderBarras() {
   barras.innerHTML = '';
-  const rodada = rodadaAtual(conteudo, estado);
-  for (const chave of rodada?.visiveis ?? []) {
-    if (chave === 'coracoes') {
-      for (const p of conteudo.personagens) barra(`Coração · ${p.nome}`, estado.coracoes[p.id]);
-    } else if (chave === 'conhecimento') {
-      barra(ROTULOS_BARRAS.conhecimento, estado.conhecimento * 10);
-    } else {
-      barra(ROTULOS_BARRAS[chave] ?? chave, estado[chave]);
-    }
-  }
-  barras.append(criar('p', { class: 'provas' }, `Provas guardadas: ${estado.prova}`));
+  if (rodadaAtual(conteudo, estado)?.id !== 'round2') return;
+  barras.append(criarIndicadores());
 }
 
 function renderDiario() {
   diario.innerHTML = '';
-  diario.append(criar('h2', {}, 'Diário'));
-  if (estado.diario.length === 0) {
+  if (!estado || estado.diario.length === 0) {
     diario.append(criar('p', { class: 'vazio' }, 'Nenhum termo ainda.'));
+    return;
   }
   for (const id of estado.diario) {
     const termo = conteudo.termos[id];
-    diario.append(criar('details', {}, null, [
+    diario.append(criar('details', { class: 'termo-glossario', name: 'glossario' }, null, [
       criar('summary', {}, termo?.nome ?? id),
-      criar('p', {}, termo?.definicao ?? ''),
+      criar('div', { class: 'termo-glossario-conteudo' }, null, [
+        criar('section', { class: 'cartao-glossario' }, null, [
+          criar('h3', {}, 'DEFINIÇÃO'),
+          criar('p', {}, termo?.definicao ?? ''),
+        ]),
+        criar('section', { class: 'cartao-glossario' }, null, [
+          criar('h3', {}, 'EXEMPLO'),
+          criar('p', { class: 'glossario-fala' }, termo?.exemplo?.fala ?? ''),
+          criar('p', {}, termo?.exemplo?.contexto ?? ''),
+        ]),
+      ]),
     ]));
   }
 }
@@ -247,10 +354,13 @@ function renderDiario() {
 function mostrarFinal() {
   const { final, epilogos } = calcularFinal(conteudo, estado);
   barras.innerHTML = '';
+  progressoFases.innerHTML = '';
+  opcoes.innerHTML = '';
+  rodadaNome.textContent = '';
   cena.innerHTML = '';
   cena.append(criar('h2', {}, final.titulo), criar('p', {}, final.texto));
   for (const e of epilogos) cena.append(criar('p', { class: 'epilogo' }, `${e.nome}: ${e.texto}`));
-  cena.append(botao('Jogar de novo', recomecar));
+  opcoes.append(botao('Jogar de novo', recomecar));
   localStorage.removeItem(CHAVE_SAVE);
 }
 
@@ -261,17 +371,75 @@ function recomecar() {
   resolvida = false;
   duplaEscolhida = null;
   barras.innerHTML = '';
-  diario.innerHTML = '';
+  renderDiario();
   mostrarAviso();
 }
 
+function fecharDiario() {
+  dialogoDiario.close();
+  botaoDiario.setAttribute('aria-expanded', 'false');
+}
+
+function abrirMenu() {
+  dialogoMenu.showModal();
+  botaoMenu.setAttribute('aria-expanded', 'true');
+  botaoMenuDiario.setAttribute('aria-expanded', 'true');
+  botaoMenuCreditos.setAttribute('aria-expanded', 'true');
+}
+
+function fecharMenu() {
+  botaoMenu.setAttribute('aria-expanded', 'false');
+  botaoMenuDiario.setAttribute('aria-expanded', 'false');
+  botaoMenuCreditos.setAttribute('aria-expanded', 'false');
+}
+
 // ---------- inicialização ----------
-$('btn-pausa').addEventListener('click', () => $('pausa').showModal());
+botaoMenu.addEventListener('click', abrirMenu);
+botaoMenuDiario.addEventListener('click', abrirMenu);
+botaoMenuCreditos.addEventListener('click', abrirMenu);
+$('menu-fechar').addEventListener('click', () => {
+  dialogoMenu.close();
+  fecharMenu();
+});
+dialogoMenu.addEventListener('close', fecharMenu);
+dialogoMenu.addEventListener('cancel', fecharMenu);
+dialogoMenu.addEventListener('click', (evento) => {
+  if (evento.target === dialogoMenu) {
+    dialogoMenu.close();
+    fecharMenu();
+  }
+});
+$('menu-pausar').addEventListener('click', () => {
+  dialogoMenu.close();
+  fecharMenu();
+  $('pausa').showModal();
+});
+$('menu-recomecar').addEventListener('click', () => {
+  dialogoMenu.close();
+  fecharMenu();
+  recomecar();
+});
+$('menu-creditos').addEventListener('click', () => {
+  dialogoMenu.close();
+  fecharMenu();
+  if (!dialogoCreditos.open) dialogoCreditos.showModal();
+});
 $('pausa-continuar').addEventListener('click', () => $('pausa').close());
+$('diario-fechar').addEventListener('click', fecharDiario);
+botaoDiario.addEventListener('click', () => {
+  dialogoDiario.showModal();
+  botaoDiario.setAttribute('aria-expanded', 'true');
+});
+dialogoDiario.addEventListener('close', () => botaoDiario.setAttribute('aria-expanded', 'false'));
+dialogoDiario.addEventListener('cancel', () => botaoDiario.setAttribute('aria-expanded', 'false'));
+dialogoDiario.addEventListener('click', (evento) => {
+  if (evento.target === dialogoDiario) fecharDiario();
+});
 $('pausa-recomecar').addEventListener('click', () => {
   $('pausa').close();
   recomecar();
 });
+$('creditos-fechar').addEventListener('click', () => dialogoCreditos.close());
 
 if (carregar()) mostrarFase();
 else mostrarAviso();
