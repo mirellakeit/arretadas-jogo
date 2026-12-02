@@ -3,6 +3,7 @@
   "rodada": "round1",
   "ordem": 1,
   "tipo": "diagnostica",
+  "inimigo": "lucas-dm",
   "contexto": "DM privada",
   "imagem": "",
   "estimulo": "“Você tá surtando à toa, ninguém disse isso, para de inventar.”",

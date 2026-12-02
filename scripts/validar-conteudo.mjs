@@ -72,6 +72,7 @@ for (const f of fases) {
   checarImagem(arq, f.imagem);
 
   if (f.tipo === 'diagnostica') {
+    if (f.inimigo && !inimigosIds.has(f.inimigo)) erro(arq, `inimigo "${f.inimigo}" não existe em src/data/inimigos/`);
     if (!termosIds.has(f.termoCorreto)) erro(arq, `termoCorreto "${f.termoCorreto}" não existe em termos.json`);
     for (const t of f.opcoes ?? []) if (!termosIds.has(t)) erro(arq, `opção "${t}" não existe em termos.json`);
     if (!f.opcoes?.includes(f.termoCorreto)) erro(arq, 'termoCorreto precisa estar entre as opções');

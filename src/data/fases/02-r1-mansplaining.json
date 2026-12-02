@@ -3,6 +3,7 @@
   "rodada": "round1",
   "ordem": 2,
   "tipo": "diagnostica",
+  "inimigo": "marcelo-chamada",
   "contexto": "Chamada de trabalho",
   "imagem": "",
   "estimulo": "“Acho que você não entendeu direito. Deixa eu explicar de novo, com calma.”",

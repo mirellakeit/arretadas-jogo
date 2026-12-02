@@ -3,6 +3,7 @@
   "rodada": "round1",
   "ordem": 4,
   "tipo": "diagnostica",
+  "inimigo": "perfil-feed",
   "contexto": "Feed público",
   "imagem": "",
   "estimulo": "“Não sei, ela não parece muito confiável pra falar de tecnologia.”",

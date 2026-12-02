@@ -3,6 +3,7 @@
   "rodada": "round1",
   "ordem": 3,
   "tipo": "diagnostica",
+  "inimigo": "jogador-lobby",
   "contexto": "Lobby de jogo online · chat de voz",
   "imagem": "",
   "estimulo": "(risadinha) “Vai, mostra que sabe jogar então.”",

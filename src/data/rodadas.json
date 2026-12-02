@@ -2,6 +2,7 @@
   {
     "id": "round1",
     "nome": "Round 1 · Reconhecer",
+    "subtitulo": "Identificando a Misoginia",
     "visiveis": ["conhecimento"],
     "fim": { "conhecimento": 10 },
     "ciclo": false
@@ -9,11 +10,13 @@
   {
     "id": "round2",
     "nome": "Round 2 · Reagir",
+    "subtitulo": "Misoginia nas Redes",
     "visiveis": ["bemEstar", "redeApoio", "exposicao"]
   },
   {
     "id": "round3",
     "nome": "Round 3 · Cuidar",
+    "subtitulo": "Fora das Redes",
     "visiveis": ["coracoes", "bemEstar"]
   }
 ]
