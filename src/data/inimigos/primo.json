@@ -1,9 +1,11 @@
 {
   "id": "primo",
   "nome": "Primo",
-  "handle": "@primo.da.familia",
+  "handle": "@primo_da_familia",
   "curtidas": 14,
+  "repostagens": 0,
+  "comentarios": 6,
   "canal": "grupo da família",
   "avatar": "/imagens/personagens/primo.svg",
-  "comentario": "Parabéns! Mas cuidado, tecnologia é coisa pesada pra menina, viu?"
+  "comentario": "Parabéns! Mas cuidado que mulher e T.I. é água e óleo kkkk"
 }

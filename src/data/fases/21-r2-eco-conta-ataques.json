@@ -1,22 +1,4 @@
 {
-  "id": "r2-eco-conta-ataques",
-  "rodada": "round2",
-  "ordem": 0,
-  "tipo": "encontro",
-  "agendada": true,
-  "inimigo": "conta-anonima",
-  "contexto": "Uma nova onda de comentários iguais",
-  "respostas": [
-    {
-      "texto": "Denunciar à plataforma, com a prova guardada",
-      "efeitos": { "exposicao": -10, "bemEstar": 5 },
-      "exigeProva": true,
-      "resultado": "Com a prova, a conta cai. Você respira aliviada."
-    },
-    {
-      "texto": "Silenciar tudo e se afastar por hoje",
-      "efeitos": { "bemEstar": 5, "redeApoio": -5 },
-      "resultado": "Você se protege, mas perde as mensagens de quem apoiou."
-    }
-  ]
+  "obsoleta": true,
+  "aviso": "Arquivo da versão anterior do jogo. Não é mais usado; pode apagar."
 }

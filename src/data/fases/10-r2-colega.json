@@ -1,0 +1,61 @@
+{
+  "id": "r2-colega",
+  "rodada": "round2",
+  "ordem": 1,
+  "tipo": "encontro",
+  "cenas": [
+    {
+      "imagem": "/imagens/cenas/estudando-cozinha.webp",
+      "texto": "Tarefa entregue! Melissa resolve ler o conteúdo que perdeu na aula ao vivo."
+    },
+    {
+      "imagem": "/imagens/cenas/quarto.webp",
+      "texto": "Depois de reler cada termo, ela faz uma pausa e abre as redes sociais para descansar.",
+      "provisoria": true,
+      "nota": "Falta a ilustração da personagem mexendo nas redes sociais."
+    },
+    {
+      "imagem": "/imagens/cenas/celular-comentario.webp",
+      "texto": "Agora ela enxerga a misoginia até nos menores comentários. Enfrentar ou ignorar?"
+    }
+  ],
+  "inimigo": "colega-turma",
+  "contexto": "Comentário de um colega da sua turma",
+  "respostas": [
+    {
+      "texto": "Chamar no privado para dizer como o comentário é inapropriado",
+      "efeitos": {
+        "exposicao": 10
+      },
+      "resultado": "Você resolve em particular. Poucas pessoas veem, mas ele também não é cobrado em público.",
+      "agenda": {
+        "eco": "r2-eco-thalon-privado",
+        "apos": 1
+      }
+    },
+    {
+      "texto": "Responder ao comentário com “Qual é a graça?”",
+      "efeitos": {
+        "exposicao": 20,
+        "bemEstar": -10
+      },
+      "resultado": "A turma toma partido. Você se posiciona, mas a briga te desgasta e te expõe.",
+      "agenda": {
+        "eco": "r2-eco-thalon-print",
+        "apos": 1
+      }
+    },
+    {
+      "texto": "Deixar a amiga falar por você",
+      "efeitos": {
+        "exposicao": -10,
+        "redeApoio": 10
+      },
+      "resultado": "Uma amiga responde por você. Você fica menos exposta e menos sozinha.",
+      "agenda": {
+        "eco": "r2-eco-thalon-amiga",
+        "apos": 1
+      }
+    }
+  ]
+}

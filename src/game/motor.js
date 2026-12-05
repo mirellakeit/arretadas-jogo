@@ -10,21 +10,25 @@ const limitar = (
 ) =>
   Math.max(min, Math.min(max, valor));
 
-// Cria o estado inicial. Barras começam em 50; conhecimento e exposição começam em 0.
+// A partir de quanto o coração de uma amiga conta como "alto" (epílogo bom e critério do final).
+export const CORACAO_ALTO = 50;
+
+// Cria o estado inicial: bem-estar 60, rede de apoio 30 e exposição 0. Os corações das amigas vêm de personagens.json.
 export function criarEstado(conteudo) {
   const coracoes = {};
   for (const p of conteudo.personagens)
     coracoes[p.id] = p.coracaoInicial;
   return {
-    bemEstar: 50,
-    redeApoio: 50,
+    bemEstar: 60,
+    redeApoio: 30,
     exposicao: 0,
     conhecimento: 0,
     prova: 0,
     diario: [],
     coracoes,
     contador: 0, // quantas fases já foram respondidas
-    agenda: [], // ecos agendados: { id, vence }
+    agenda: [], // ecos agendados: { id, vence, rodada, aposNaRodada }
+    respondidasNaRodada: 0, // fases respondidas desde o começo da rodada atual
     rodadaIndex: 0, // em qual rodada estamos (0 = primeira)
     fila: [], // ids das fases que ainda faltam nesta rodada
   };
@@ -67,6 +71,26 @@ export function iniciarRodada(
   estado.fila = rodada
     ? fasesDaRodada(conteudo, rodada)
     : [];
+}
+
+// Conta uma fase respondida (no jogo todo e na rodada atual).
+function registrarResposta(estado) {
+  estado.contador += 1;
+  estado.respondidasNaRodada =
+    (estado.respondidasNaRodada ?? 0) + 1;
+}
+
+// Um eco está pronto quando:
+//   - tem "rodada": estamos nessa rodada e já foram respondidas "aposNaRodada" fases nela;
+//   - senão: o contador geral chegou em "vence".
+function ecoPronto(eco, estado, rodada) {
+  if (eco.rodada)
+    return (
+      rodada.id === eco.rodada &&
+      (estado.respondidasNaRodada ?? 0) >=
+        (eco.aposNaRodada ?? 0)
+    );
+  return eco.vence <= estado.contador;
 }
 
 // Aplica um bloco de efeitos, como { "bemEstar": -5, "coracoes": { "ana": 10 } }.
@@ -112,6 +136,7 @@ function avancarRodada(
   estado,
 ) {
   estado.rodadaIndex += 1;
+  estado.respondidasNaRodada = 0;
   iniciarRodada(conteudo, estado);
 }
 
@@ -142,9 +167,8 @@ export function proximaFase(
     }
 
     const vencido =
-      estado.agenda.findIndex(
-        (e) =>
-          e.vence <= estado.contador,
+      estado.agenda.findIndex((e) =>
+        ecoPronto(e, estado, rodada),
       );
     if (vencido >= 0) {
       const [evento] =
@@ -181,6 +205,8 @@ export function proximaFase(
 }
 
 // --- Fase diagnóstica (escolher o termo) ---
+// Acertando ou errando, o termo é desbloqueado no glossário e a explicação aparece.
+// A pergunta não se repete: o Round 1 é um tutorial curto.
 export function responderDiagnostica(
   conteudo,
   estado,
@@ -190,24 +216,16 @@ export function responderDiagnostica(
   const acertou =
     termoEscolhido ===
     fase.termoCorreto;
-  if (acertou) {
-    estado.conhecimento += 1;
-    if (
-      !estado.diario.includes(
-        fase.termoCorreto,
-      )
+  if (acertou) estado.conhecimento += 1;
+  if (
+    !estado.diario.includes(
+      fase.termoCorreto,
     )
-      estado.diario.push(
-        fase.termoCorreto,
-      );
-  } else {
-    estado.conhecimento = Math.max(
-      0,
-      estado.conhecimento - 1,
+  )
+    estado.diario.push(
+      fase.termoCorreto,
     );
-    estado.fila.push(fase.id); // a mesma ideia volta mais tarde, em outra cena
-  }
-  estado.contador += 1;
+  registrarResposta(estado);
   return { acertou };
 }
 
@@ -259,50 +277,60 @@ export function responderFase(
   );
   if (resposta.geraProva)
     estado.prova += 1;
-  estado.contador += 1;
-  if (resposta.agenda) {
+  registrarResposta(estado);
+  // "agenda" pode ser um eco ou uma lista de ecos:
+  //   { "eco": "id", "apos": 2 }                          -> depois de 2 fases respondidas no jogo
+  //   { "eco": "id", "rodada": "round3", "aposNaRodada": 1 } -> na rodada 3, depois de 1 fase dela
+  for (const item of [].concat(
+    resposta.agenda ?? [],
+  )) {
     estado.agenda.push({
-      id: resposta.agenda.eco,
+      id: item.eco,
       vence:
         estado.contador +
-        (resposta.agenda.apos ?? 2),
+        (item.apos ?? 2),
+      rodada: item.rodada ?? null,
+      aposNaRodada:
+        item.aposNaRodada ?? 0,
     });
   }
 }
 
 // --- Fase de conversa (Round 3) ---
+// A jogadora escolhe o termo que nomeia o que a amiga viveu. Cada opção traz o quanto o
+// coração da amiga muda ("coracao") e a resposta dela ("resposta"). Acertar desbloqueia o termo.
 export function responderConversa(
   conteudo,
   estado,
   fase,
   opcao,
 ) {
-  let coracaoDelta = opcao.coracao ?? 0;
-  let resultado = opcao.resultado ?? "";
-
-  if (opcao.tipo === "dar_nome") {
-    const acertou =
-      opcao.termo === fase.termoCorreto;
-    coracaoDelta = acertou
-      ? (opcao.coracao ?? 5)
-      : (opcao.coracaoErro ?? -10);
-    resultado = acertou
-      ? opcao.resultado
-      : opcao.resultadoErro;
-  }
-
-  if (opcao.exigeProva)
-    estado.prova = Math.max(
-      0,
-      estado.prova - 1,
-    );
+  const acertou =
+    opcao.termo === fase.termoCorreto;
+  const coracaoDelta =
+    opcao.coracao ?? (acertou ? 40 : -15);
   estado.coracoes[fase.amiga] = limitar(
     estado.coracoes[fase.amiga] +
       coracaoDelta,
   );
+  if (acertou) {
+    estado.conhecimento += 1;
+    if (
+      !estado.diario.includes(
+        fase.termoCorreto,
+      )
+    )
+      estado.diario.push(
+        fase.termoCorreto,
+      );
+  }
   aplicarEfeitos(estado, opcao.efeitos);
-  estado.contador += 1;
-  return { resultado, coracaoDelta };
+  registrarResposta(estado);
+  return {
+    acertou,
+    coracaoDelta,
+    resposta: opcao.resposta,
+  };
 }
 
 // --- Final ---
@@ -337,7 +365,14 @@ export function satisfaz(
   );
 }
 
-// Escolhe o primeiro final cuja condição bate. Se nenhum bater, usa o final com "padrao": true.
+// Escolhe o final pelo critério que está mais longe do ideal.
+// Cada final de "falha" diz o que olhar e o limite, e pode trazer uma lista de critérios:
+//   { "chave": "bemEstar", "minimo": 60 }       a barra deveria ficar acima do mínimo
+//   { "chave": "exposicao", "maximo": 40 }      a barra deveria ficar abaixo do máximo
+//   { "chave": "amigasProximas", "minimo": 2, "peso": 25 }
+//       quantas amigas terminaram com o coração alto; "peso" multiplica a distância para ela
+//       valer o mesmo que os pontos das barras (1 amiga a menos = 25 pontos).
+// Se nenhum critério falhar, vale o final com "padrao": true. Empate: o que vem primeiro em finais.json.
 export function calcularFinal(
   conteudo,
   estado,
@@ -347,22 +382,39 @@ export function calcularFinal(
     redeApoio: estado.redeApoio,
     exposicao: estado.exposicao,
     conhecimento: estado.conhecimento,
+    amigasProximas: Object.values(
+      estado.coracoes,
+    ).filter((v) => v >= CORACAO_ALTO)
+      .length,
   };
-  const final =
-    conteudo.finais.find(
-      (f) =>
-        !f.padrao &&
-        satisfaz(valores, f.condicao),
-    ) ??
-    conteudo.finais.find(
-      (f) => f.padrao,
-    );
+  let final = null;
+  let maiorFalta = 0;
+  for (const candidato of conteudo.finais) {
+    for (const falha of [].concat(
+      candidato.falha ?? [],
+    )) {
+      const valor = valores[falha.chave];
+      const distancia =
+        falha.minimo !== undefined
+          ? falha.minimo - valor
+          : valor - falha.maximo;
+      const falta =
+        distancia * (falha.peso ?? 1);
+      if (falta > maiorFalta) {
+        maiorFalta = falta;
+        final = candidato;
+      }
+    }
+  }
+  final ??= conteudo.finais.find(
+    (f) => f.padrao,
+  );
 
   const epilogos =
     conteudo.personagens.map((p) => ({
       nome: p.nome,
       texto:
-        estado.coracoes[p.id] >= 50
+        estado.coracoes[p.id] >= CORACAO_ALTO
           ? p.epilogo.alto
           : p.epilogo.baixo,
     }));

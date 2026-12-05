@@ -1,32 +1,32 @@
 [
   {
-    "id": "ana",
-    "nome": "Ana",
-    "coracaoInicial": 50,
-    "avatar": "/imagens/personagens/ana.svg",
+    "id": "luana",
+    "nome": "Luana",
+    "coracaoInicial": 30,
+    "avatar": "/imagens/personagens/luana-neutra.webp",
     "epilogo": {
-      "alto": "Ana voltou a participar das reuniões e manda uma mensagem toda manhã.",
-      "baixo": "Ana se afastou dos grupos e parou de responder às mensagens."
+      "alto": "Luana nomeou o machismo do chefe e hoje ajuda outras colegas a perceberem os sinais.",
+      "baixo": "Luana ficou sem saber como chamar o que viveu no trabalho e engoliu a situação."
     }
   },
   {
-    "id": "bia",
-    "nome": "Bia",
-    "coracaoInicial": 50,
-    "avatar": "/imagens/personagens/bia.svg",
+    "id": "nadia",
+    "nome": "Nádia",
+    "coracaoInicial": 30,
+    "avatar": "/imagens/personagens/nadia-neutra.webp",
     "epilogo": {
-      "alto": "Bia entrou de novo nas partidas, com o time que ela escolheu.",
-      "baixo": "Bia saiu do jogo e não quer mais falar sobre isso."
+      "alto": "Nádia conversou sério com o Thiago e, como ele não mudou, levou o caso à diretora.",
+      "baixo": "Nádia continuou sem nome para o que o Thiago fez e deixou o assunto pra lá."
     }
   },
   {
-    "id": "luiza",
-    "nome": "Luiza",
-    "coracaoInicial": 50,
-    "avatar": "/imagens/personagens/luiza.svg",
+    "id": "dimitria",
+    "nome": "Dimitria",
+    "coracaoInicial": 30,
+    "avatar": "/imagens/personagens/dimitria-neutra.webp",
     "epilogo": {
-      "alto": "Luiza, de 13 anos, está fazendo o primeiro programa dela, e pergunta se você pode ensinar.",
-      "baixo": "Luiza perdeu a vontade de mostrar o que faz para a família."
+      "alto": "Dimitria vai levar o assunto à próxima reunião do conselho estudantil.",
+      "baixo": "Dimitria não entendeu o que aquele menino fez e se afastou um pouco das redes."
     }
   }
 ]

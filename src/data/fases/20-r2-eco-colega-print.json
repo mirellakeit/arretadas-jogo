@@ -1,21 +1,4 @@
 {
-  "id": "r2-eco-colega-print",
-  "rodada": "round2",
-  "ordem": 0,
-  "tipo": "encontro",
-  "agendada": true,
-  "inimigo": "colega-turma",
-  "contexto": "Um print da sua pergunta está circulando em outra turma",
-  "respostas": [
-    {
-      "texto": "Responder com firmeza e cobrar que ele reconheça em público",
-      "efeitos": { "bemEstar": 5, "exposicao": 5 },
-      "resultado": "Você cobra uma retratação, e a turma vê."
-    },
-    {
-      "texto": "Deixar esfriar",
-      "efeitos": { "bemEstar": -3 },
-      "resultado": "O assunto passa, mas não some."
-    }
-  ]
+  "obsoleta": true,
+  "aviso": "Arquivo da versão anterior do jogo. Não é mais usado; pode apagar."
 }

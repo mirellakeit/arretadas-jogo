@@ -1,0 +1,61 @@
+# Nova história (rodadas, ecos e 4 finais)
+
+Roteiro e ilustrações vêm da página "alta fidel" do Figma (Jogo Arretadas).
+
+## Estrutura
+
+- **Round 1 · Tutorial** — `src/data/fases/01…05-r1-*.json`. 5 perguntas fixas: a definição do termo é a pergunta e a jogadora escolhe entre 3 termos.
+  Acertando ou errando, a explicação aparece e o termo vai para o glossário. A primeira fase traz as 6 cenas do prólogo.
+  Para ter mais perguntas, copie um desses arquivos, troque o `id`, a `ordem` e o termo (`termoCorreto`, `opcoes`, `estimulo`, `explicacao`) e ajuste "Pergunta X de N".
+- **Round 2 · Internet** — `10…12-r2-*.json`: Thalon, primo e ex da Dimitria. Cada reação mexe em Bem-estar, Rede de apoio e Exposição (▲ = +10, ▲▲ = +20, ▼ = −10).
+- **Round 3 · Vida real** — `20…22-r3-*.json`. Para cada amiga: cena em que ela fala → tela com a barra de coração e 3 termos → cena com a reação dela.
+  Acertar sobe o coração (+40) e desbloqueia o termo; errar desce (−15).
+
+## Ecos
+
+Um eco é uma fase marcada com `"agendada": true`. Ela só aparece depois que uma resposta pede, no campo `agenda` da resposta:
+
+```json
+"agenda": { "eco": "r2-eco-thalon-print", "apos": 1 }
+```
+
+- `apos`: quantas fases respondidas depois (no jogo todo) o eco aparece.
+- `{ "eco": "...", "rodada": "round3", "aposNaRodada": 1 }`: o eco só aparece na rodada indicada, depois de N fases dela.
+- `agenda` também pode ser uma lista, para a mesma resposta agendar mais de um eco.
+
+| Quem | Eco | Quando aparece |
+| --- | --- | --- |
+| Thalon | um eco diferente para cada reação: DM, print circulando, ataque à amiga | depois da fase seguinte (Round 2) |
+| Primo | volta ao assunto no grupo da família | depois de mais 2 fases (fim do Round 2) |
+| Primo | almoço de família, ao vivo | depois da 1ª conversa do Round 3 |
+
+## Barras e finais
+
+Começam em Bem-estar 60, Rede de apoio 30, Exposição 0 (`criarEstado`, `src/game/motor.js`).
+O final é escolhido pela barra mais longe do ideal (`finais.json`, campo `falha`):
+
+| Final | Quando |
+| --- | --- |
+| Bem-estar baixo | bemEstar abaixo de 60 |
+| Rede de apoio baixa | redeApoio abaixo de 70, **ou** menos de 2 amigas com coração alto no Round 3 |
+| Alta exposição | exposicao acima de 40 |
+| Perfeito | nenhum critério falhou (`"padrao": true`): barras boas **e** pelo menos 2 das 3 amigas com coração alto |
+
+O coração de uma amiga é "alto" a partir de 50 (`CORACAO_ALTO` em `motor.js`; é o mesmo corte do epílogo bom dela).
+Acertar o termo dá +40, errar tira 15, e todas começam em 30. Ou seja: para o final perfeito é preciso acertar
+o termo de pelo menos 2 amigas. No `finais.json` isso é o critério `{ "chave": "amigasProximas", "minimo": 2, "peso": 8 }`:
+o "peso" faz cada amiga que falta valer 8 pontos de barra na disputa contra as outras falhas (valor calibrado
+simulando os 19.683 caminhos: com peso maior, o coração engole todos os outros finais).
+
+Empate: vale o primeiro final da lista. Durante o Round 3 a tela mostra o coração das três amigas, com o da
+amiga que está falando em destaque.
+
+## Cenas (cutscenes)
+
+Qualquer fase pode ter `"cenas": [{ "imagem": "...", "texto": "...", "nome": "opcional" }]`: elas aparecem em tela cheia
+antes da fase, com a seta `>` para avançar. Cenas ou finais com `"provisoria": true` usam uma ilustração emprestada ou o
+"insira imagem aqui"; `npm run validar` lista todas, para você trocar quando a arte chegar (basta mudar o caminho da imagem).
+
+## Arquivos antigos
+
+Arquivos com `"obsoleta": true` são ignorados pelo jogo e podem ser apagados (versões anteriores de fases e inimigos).

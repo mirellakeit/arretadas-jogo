@@ -1,0 +1,35 @@
+{
+  "id": "r2-eco-thalon-print",
+  "rodada": "round2",
+  "ordem": 0,
+  "tipo": "encontro",
+  "agendada": true,
+  "inimigo": "thalon-print",
+  "contexto": "Eco · um print da sua resposta está circulando",
+  "respostas": [
+    {
+      "texto": "Responder em público com firmeza, uma única vez",
+      "efeitos": {
+        "exposicao": 10,
+        "bemEstar": 5
+      },
+      "resultado": "Você se posiciona sem alimentar a briga. Algumas pessoas te apoiam."
+    },
+    {
+      "texto": "Silenciar a thread e avisar uma amiga",
+      "efeitos": {
+        "redeApoio": 10,
+        "exposicao": -10
+      },
+      "resultado": "A confusão perde força sem você, e você tem com quem desabafar."
+    },
+    {
+      "texto": "Entrar na briga nos comentários",
+      "efeitos": {
+        "exposicao": 20,
+        "bemEstar": -10
+      },
+      "resultado": "Mais gente entra na discussão, e o dia passa inteiro nela."
+    }
+  ]
+}

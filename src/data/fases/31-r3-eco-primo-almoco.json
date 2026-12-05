@@ -1,0 +1,42 @@
+{
+  "id": "r3-eco-primo-almoco",
+  "rodada": "round3",
+  "ordem": 0,
+  "tipo": "encontro",
+  "agendada": true,
+  "cenas": [
+    {
+      "imagem": "/imagens/cenas/insira-imagem-aqui.webp",
+      "texto": "Num almoço de família, o primo solta mais uma de suas “brincadeiras”, desta vez na frente de todo mundo.",
+      "provisoria": true,
+      "nota": "Falta a ilustração do primo (eco do Round 3)."
+    }
+  ],
+  "inimigo": "primo-almoco",
+  "contexto": "Eco · o primo, ao vivo, no almoço de família",
+  "respostas": [
+    {
+      "texto": "Dizer com calma que você também entende do assunto e oferecer ajuda à prima",
+      "efeitos": {
+        "redeApoio": 10,
+        "bemEstar": 5
+      },
+      "resultado": "A mesa fica em silêncio por um instante, e sua prima sorri para você."
+    },
+    {
+      "texto": "Rir junto para evitar climão",
+      "efeitos": {
+        "bemEstar": -10
+      },
+      "resultado": "O almoço segue leve, mas você sai dele incomodada."
+    },
+    {
+      "texto": "Pedir que a família pare de rir dessas “brincadeiras”",
+      "efeitos": {
+        "redeApoio": 20,
+        "exposicao": 10
+      },
+      "resultado": "O clima pesa, mas algumas pessoas concordam com você depois."
+    }
+  ]
+}

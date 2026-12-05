@@ -3,16 +3,13 @@
   "rodada": "round1",
   "ordem": 2,
   "tipo": "diagnostica",
-  "inimigo": "marcelo-chamada",
-  "contexto": "Chamada de trabalho",
-  "imagem": "",
-  "estimulo": "“Acho que você não entendeu direito. Deixa eu explicar de novo, com calma.”",
+  "contexto": "Pergunta 2 de 5",
+  "estimulo": "Explicar algo a uma mulher de forma condescendente, supondo que ela não entende do assunto, mesmo quando ela o domina.",
   "termoCorreto": "mansplaining",
   "opcoes": [
     "manterrupting",
     "mansplaining",
-    "gaslighting",
-    "estereotipo"
+    "objetificacao"
   ],
-  "explicacaoErro": "Ele explica algo que ela já domina. Quando isso acontece com uma mulher, o padrão tem nome. A mesma situação volta mais tarde."
+  "explicacao": "Mansplaining: explicar algo a uma mulher de forma condescendente, supondo que ela não entende do assunto, mesmo quando ela o domina."
 }

@@ -1,0 +1,42 @@
+{
+  "id": "r2-eco-primo-grupo",
+  "rodada": "round2",
+  "ordem": 0,
+  "tipo": "encontro",
+  "agendada": true,
+  "cenas": [
+    {
+      "imagem": "/imagens/cenas/insira-imagem-aqui.webp",
+      "texto": "Alguns dias depois, o primo volta a postar no grupo da família.",
+      "provisoria": true,
+      "nota": "Falta a ilustração do primo (eco do Round 2)."
+    }
+  ],
+  "inimigo": "primo-eco-grupo",
+  "contexto": "Eco · o primo voltou ao assunto no grupo da família",
+  "respostas": [
+    {
+      "texto": "Responder com dados: mulheres lideram projetos de tecnologia todos os dias",
+      "efeitos": {
+        "redeApoio": 10,
+        "exposicao": 10
+      },
+      "resultado": "Parte da família concorda com você, e o primo recua."
+    },
+    {
+      "texto": "Chamar o primo no privado para conversar",
+      "efeitos": {
+        "bemEstar": 10
+      },
+      "resultado": "A conversa é tensa, mas vocês conseguem se ouvir."
+    },
+    {
+      "texto": "Silenciar o grupo da família por um tempo",
+      "efeitos": {
+        "bemEstar": 5,
+        "redeApoio": -10
+      },
+      "resultado": "Você ganha paz, mas se afasta das conversas da família."
+    }
+  ]
+}

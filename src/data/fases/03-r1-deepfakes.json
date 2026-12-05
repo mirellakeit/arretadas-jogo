@@ -1,0 +1,15 @@
+{
+  "id": "r1-deepfakes",
+  "rodada": "round1",
+  "ordem": 3,
+  "tipo": "diagnostica",
+  "contexto": "Pergunta 3 de 5",
+  "estimulo": "Um tipo sofisticado de manipulação digital, capaz de alterar vídeos, áudios e imagens de forma extremamente realista.",
+  "termoCorreto": "deepfakes",
+  "opcoes": [
+    "machosfera",
+    "doxxing",
+    "deepfakes"
+  ],
+  "explicacao": "Deepfakes: um tipo sofisticado de manipulação digital capaz de alterar vídeos, áudios e imagens de forma extremamente realista."
+}

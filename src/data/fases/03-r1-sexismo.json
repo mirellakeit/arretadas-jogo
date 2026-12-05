@@ -1,18 +1,4 @@
 {
-  "id": "r1-sexismo",
-  "rodada": "round1",
-  "ordem": 3,
-  "tipo": "diagnostica",
-  "inimigo": "jogador-lobby",
-  "contexto": "Lobby de jogo online · chat de voz",
-  "imagem": "",
-  "estimulo": "(risadinha) “Vai, mostra que sabe jogar então.”",
-  "termoCorreto": "sexismo",
-  "opcoes": [
-    "sexismo",
-    "redpill",
-    "estereotipo",
-    "mansplaining"
-  ],
-  "explicacaoErro": "A fala trata você como menos capaz só por ser mulher. A mesma situação volta mais tarde."
+  "obsoleta": true,
+  "aviso": "Arquivo da versão anterior do jogo. Não é mais usado; pode apagar."
 }

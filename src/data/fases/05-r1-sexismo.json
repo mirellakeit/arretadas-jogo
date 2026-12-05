@@ -1,0 +1,15 @@
+{
+  "id": "r1-sexismo",
+  "rodada": "round1",
+  "ordem": 5,
+  "tipo": "diagnostica",
+  "contexto": "Pergunta 5 de 5",
+  "estimulo": "Ato de discriminação e objetificação sexual: reduzir alguém ou um grupo apenas ao seu gênero ou à sua orientação sexual.",
+  "termoCorreto": "sexismo",
+  "opcoes": [
+    "objetificacao",
+    "patriarcado",
+    "sexismo"
+  ],
+  "explicacao": "Sexismo: ato de discriminação e objetificação sexual, quando se reduz alguém ou um grupo apenas ao seu gênero ou à sua orientação sexual."
+}

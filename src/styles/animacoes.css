@@ -358,3 +358,36 @@ dialog[open] {
     transition-delay: 0s !important;
   }
 }
+
+/* ---------- cenas em tela cheia ---------- */
+@media (prefers-reduced-motion: no-preference) {
+  .cutscene-imagem {
+    animation: cena-surge 0.45s ease both;
+  }
+  .cutscene-texto {
+    animation: cena-texto-sobe 0.4s 0.12s ease both;
+  }
+  .cutscene-seta svg {
+    animation: seta-pulsa 1.4s ease-in-out infinite;
+  }
+  .final-imagem {
+    animation: cena-surge 0.5s ease both;
+  }
+}
+@keyframes cena-surge {
+  from {
+    opacity: 0;
+    transform: scale(1.04);
+  }
+}
+@keyframes cena-texto-sobe {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+}
+@keyframes seta-pulsa {
+  50% {
+    transform: translateX(5px);
+  }
+}

@@ -1,44 +1,4 @@
 {
-  "id": "r3-bia-lobby",
-  "rodada": "round3",
-  "ordem": 2,
-  "tipo": "conversa",
-  "amiga": "bia",
-  "contexto": "Mensagem depois de uma partida",
-  "fala": "Alguém disse no chat que mulher não devia estar nessa partida. Eu não sei se continuo jogando.",
-  "termoCorreto": "sexismo",
-  "opcoes": [
-    {
-      "tipo": "ouvir",
-      "texto": "Ouvir e perguntar como ela está se sentindo",
-      "coracao": 10,
-      "efeitos": { "bemEstar": -2 },
-      "resultado": "Ela conta que já pensou em largar os jogos online."
-    },
-    {
-      "tipo": "dar_nome",
-      "termo": "sexismo",
-      "texto": "Nomear: isso é sexismo",
-      "coracao": 5,
-      "efeitos": { "bemEstar": -2 },
-      "resultado": "Ela se sente validada e pensa em denunciar a fala.",
-      "resultadoErro": "Ela responde: “não acho que se encaixe, mas obrigada.”"
-    },
-    {
-      "tipo": "dar_nome",
-      "termo": "redpill",
-      "texto": "Nomear: isso é redpill",
-      "efeitos": { "bemEstar": -2 },
-      "resultado": "Ela responde: “não acho que se encaixe, mas obrigada.”",
-      "resultadoErro": "Ela responde: “não acho que se encaixe, mas obrigada.”"
-    },
-    {
-      "tipo": "agir_junto",
-      "texto": "Agir junto: denunciar o chat com a captura da fala",
-      "exigeProva": true,
-      "coracao": 15,
-      "efeitos": { "bemEstar": -3, "redeApoio": 5 },
-      "resultado": "Vocês denunciam juntas. Ela volta a jogar com mais confiança."
-    }
-  ]
+  "obsoleta": true,
+  "aviso": "Arquivo da versão anterior do jogo. Não é mais usado; pode apagar."
 }

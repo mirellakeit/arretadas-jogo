@@ -5,6 +5,7 @@ import { conteudo } from './conteudo.js';
 import iconeBemEstar from '../assets/icones/bem-estar.svg';
 import iconeExposicao from '../assets/icones/exposicao.svg';
 import iconeRede from '../assets/icones/rede-de-apoio.svg';
+import iconeCoracao from '../assets/icones/coracao.svg';
 import capaIlustracao from '../assets/figma/capa-ilustracao.svg';
 import logoCapa from '../assets/figma/logo-arretadas-capa.svg';
 import iconeCurtir from '../assets/figma/stat-curtir.svg';
@@ -18,8 +19,7 @@ import {
 } from './motor.js';
 import { salvarJogo, carregarJogo } from './salvamento.js';
 
-const CHAVE_SAVE = 'prototipo-misoginia-v1';
-const ROTULOS_TIPO_CONVERSA = { ouvir: 'Ouvir', dar_nome: 'Dar nome', agir_junto: 'Agir junto' };
+const CHAVE_SAVE = 'prototipo-misoginia-v2';
 
 const $ = (id) => document.getElementById(id);
 const cena = $('cena');
@@ -44,6 +44,8 @@ let estado = null;        // estado do jogo (ver motor.js)
 let fase = null;          // fase que está na tela
 let resolvida = false;    // true quando a jogadora já respondeu a fase atual
 let duplaEscolhida = null;
+let cenasVistas = false;  // as cenas (cutscenes) de abertura da fase já passaram?
+let perguntaVista = false; // Round 3: a amiga já fez a pergunta?
 
 // ---------- animações (o visual fica em src/styles/animacoes.css) ----------
 const reduzMovimento = window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -125,6 +127,7 @@ function carregar() {
 
 // ---------- fluxo ----------
 function mostrarAviso() {
+  document.body.classList.remove('em-cutscene');
   document.body.classList.add('na-capa');
   document.querySelector('.jogo').classList.add('estado-inicial');
   barras.innerHTML = '';
@@ -174,7 +177,7 @@ function comecar() {
 }
 
 function mostrarFase() {
-  document.body.classList.remove('na-capa');
+  document.body.classList.remove('na-capa', 'em-cutscene');
   document.querySelector('.jogo').classList.remove('estado-inicial');
   $('menu-pausar').disabled = false;
   if (resolvida) {
@@ -182,6 +185,8 @@ function mostrarFase() {
     resolvida = false;
     duplaEscolhida = null;
   }
+  cenasVistas = false;
+  perguntaVista = false;
   if (!fase) return mostrarFinal();
   salvar();
   renderBarras();
@@ -210,7 +215,53 @@ function resolverFase(textoDoResultado, acertou) {
   opcoes.append(botao('Continuar', continuar));
 }
 
+// ---------- cenas (cutscenes): ilustração em tela cheia, texto embaixo e seta para avançar ----------
+const SETA = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 4.5L16.5 12L9 19.5"></path></svg>';
+
+function mostrarCenas(lista, aoTerminar) {
+  let indice = 0;
+  const desenhar = () => {
+    const atual = lista[indice];
+    const ultima = indice === lista.length - 1;
+    document.body.classList.add('em-cutscene');
+    cena.classList.remove('cena-com-imagem');
+    cena.innerHTML = '';
+    opcoes.innerHTML = '';
+    const seta = criar('button', {
+      type: 'button',
+      class: 'cutscene-seta',
+      'aria-label': ultima ? 'Continuar' : 'Próxima cena',
+    });
+    seta.innerHTML = SETA;
+    seta.addEventListener('click', () => {
+      if (!ultima) {
+        indice += 1;
+        desenhar();
+        return;
+      }
+      aoTerminar();
+    });
+    cena.append(criar('div', { class: 'cutscene' }, null, [
+      criar('img', { class: 'cutscene-imagem', src: atual.imagem, alt: '' }),
+      criar('div', { class: 'cutscene-texto' }, null, [
+        ...(atual.nome ? [criar('strong', {}, atual.nome)] : []),
+        criar('p', {}, atual.texto),
+      ]),
+      seta,
+    ]));
+    seta.focus({ preventScroll: true });
+  };
+  desenhar();
+}
+
 function renderFase() {
+  if (!cenasVistas && fase.cenas?.length) {
+    return mostrarCenas(fase.cenas, () => {
+      cenasVistas = true;
+      renderFase();
+    });
+  }
+  document.body.classList.remove('em-cutscene');
   cena.classList.remove('cena-com-imagem');
   cena.innerHTML = '';
   opcoes.innerHTML = '';
@@ -313,13 +364,12 @@ function cenaComImagem(imagem, titulo, texto) {
   ]);
 }
 
-// --- diagnóstica ---
+// --- diagnóstica (Round 1): a definição é a pergunta; a jogadora escolhe o termo ---
 function renderDiagnostica() {
-  const autor = conteudo.inimigosPorId[fase.inimigo];
-  if (fase.imagem) cena.append(cenaComImagem(fase.imagem, autor?.nome ?? fase.contexto, fase.estimulo));
-  else if (autor) cena.append(cartaoDoInimigo(autor, fase.estimulo));
-  else cena.append(postagem({ nome: fase.contexto, texto: fase.estimulo }));
-  opcoes.append(criar('p', { class: 'pergunta' }, 'Qual termo descreve essa situação?'));
+  cena.append(criar('div', { class: 'pergunta-cartao' }, null, [
+    criar('span', { class: 'pergunta-rotulo' }, fase.contexto),
+    criar('p', { class: 'pergunta-definicao' }, fase.estimulo),
+  ]));
   for (const termo of fase.opcoes) {
     const b = botao(nomeDoTermo(termo), () => onDiagnostica(termo));
     b.dataset.termo = termo;
@@ -329,9 +379,11 @@ function renderDiagnostica() {
 
 function onDiagnostica(termo) {
   const { acertou } = responderDiagnostica(conteudo, estado, fase, termo);
-  resolverFase(acertou
-    ? `Isso é ${nomeDoTermo(fase.termoCorreto)}. Entrou no seu diário.`
-    : fase.explicacaoErro, acertou);
+  // A explicação aparece sempre, acertando ou errando, e o termo vai para o glossário.
+  const abertura = acertou
+    ? 'Isso mesmo! '
+    : `Não foi dessa vez: era ${nomeDoTermo(fase.termoCorreto)}. `;
+  resolverFase(`${abertura}${fase.explicacao}`, acertou);
 }
 
 // --- encontro e eco ---
@@ -342,11 +394,14 @@ function cartaoDoInimigo(inimigo, texto = inimigo.comentario) {
     texto,
     avatar: inimigo.avatar,
     contexto: fase.contexto,
-    stats: {
-      curtidas: inimigo.curtidas,
-      repostagens: inimigo.repostagens,
-      comentarios: inimigo.comentarios,
-    },
+    // Sem @usuário (conversa ao vivo, como no almoço de família), não há curtidas nem comentários.
+    stats: inimigo.handle
+      ? {
+        curtidas: inimigo.curtidas,
+        repostagens: inimigo.repostagens,
+        comentarios: inimigo.comentarios,
+      }
+      : null,
   });
 }
 
@@ -377,35 +432,75 @@ function onResposta(resposta) {
   resolverFase(resposta.resultado);
 }
 
-// --- conversa (Round 3) ---
+// --- conversa (Round 3): cutscene da amiga → tela de resposta → cutscene com a reação dela ---
 function renderConversa() {
   const amiga = conteudo.personagensPorId[fase.amiga];
-  cena.append(fase.imagem
-    ? cenaComImagem(fase.imagem, amiga.nome, fase.fala)
-    : postagem({ nome: amiga.nome, texto: fase.fala, avatar: amiga.avatar, contexto: fase.contexto }));
+  if (!perguntaVista) {
+    mostrarCenas([{ imagem: fase.pergunta.imagem, nome: fase.pergunta.nome, texto: fase.pergunta.texto }], () => {
+      perguntaVista = true;
+      renderFase();
+    });
+    return;
+  }
+  cena.append(cenaComImagem(fase.imagem, amiga.nome, fase.fala));
   for (const opcao of fase.opcoes) {
-    const rotulo = `${ROTULOS_TIPO_CONVERSA[opcao.tipo] ?? ''}: ${opcao.texto}`;
-    opcoes.append(botao(rotulo, () => onConversa(opcao), !podeEscolher(estado, opcao)));
+    const b = botao(nomeDoTermo(opcao.termo), () => onConversa(opcao));
+    b.dataset.termo = opcao.termo;
+    opcoes.append(b);
   }
 }
 
 function onConversa(opcao) {
-  const { resultado } = responderConversa(conteudo, estado, fase, opcao);
-  resolverFase(resultado);
+  const { acertou, resposta } = responderConversa(conteudo, estado, fase, opcao);
+  opcoes.querySelectorAll('button.opcao').forEach((b) => (b.disabled = true));
+  const escolhida = opcoes.querySelector('button.opcao.escolhida');
+  escolhida?.classList.add(acertou ? 'opcao-certa' : 'opcao-errada');
+  if (acertou && escolhida) explosao(escolhida);
+  resolvida = true;
+  renderDiario();
+  salvar();
+  renderBarras(); // o coração da amiga sobe ou desce na tela
+  // Dá um instante para a jogadora ver o coração mudar e então mostra a reação da amiga.
+  setTimeout(() => {
+    mostrarCenas([{ imagem: resposta.imagem, nome: resposta.nome, texto: resposta.texto }], continuar);
+  }, reduzMovimento.matches ? 300 : 1200);
 }
 
 // --- barras, diário e final ---
-function criarIndicadores() {
-  const indicadores = [
-    { chave: 'bemEstar', rotulo: 'Bem-estar', valor: estado.bemEstar, imagem: iconeBemEstar },
-    { chave: 'redeApoio', rotulo: 'Rede de apoio', valor: estado.redeApoio, imagem: iconeRede },
-    { chave: 'exposicao', rotulo: 'Exposição', valor: estado.exposicao, imagem: iconeExposicao },
-  ];
+// Round 2: três barras. Round 3: o coração das três amigas.
+function listaDeIndicadores() {
+  const rodadaId = rodadaAtual(conteudo, estado)?.id;
+  // Round 2, e também os ecos (encontros) que aparecem em outras rodadas, mostram as três barras.
+  if (rodadaId === 'round2' || fase?.tipo === 'encontro') {
+    return [
+      { chave: 'bemEstar', rotulo: 'Bem-estar', valor: estado.bemEstar, imagem: iconeBemEstar },
+      { chave: 'redeApoio', rotulo: 'Rede de apoio', valor: estado.redeApoio, imagem: iconeRede },
+      { chave: 'exposicao', rotulo: 'Exposição', valor: estado.exposicao, imagem: iconeExposicao },
+    ];
+  }
+  // Round 3: o coração das três amigas, com o da que está falando em destaque.
+  if (rodadaId === 'round3' && fase?.amiga) {
+    return conteudo.personagens.map((amiga) => ({
+      chave: `coracao-${amiga.id}`,
+      rotulo: `Coração de ${amiga.nome}`,
+      nome: amiga.nome,
+      valor: estado.coracoes[amiga.id],
+      imagem: iconeCoracao,
+      ativo: amiga.id === fase.amiga,
+    }));
+  }
+  return null;
+}
+
+function criarIndicadores(indicadores) {
   const aSerAnimado = [];
 
-  const no = criar('div', { class: 'indicadores', 'aria-label': 'Indicadores do jogo' }, null,
+  const no = criar('div', {
+    class: `indicadores${indicadores[0].nome ? ' indicadores-coracoes' : ''}`,
+    'aria-label': 'Indicadores do jogo',
+  }, null,
     indicadores
-      .map(({ chave, rotulo, valor, imagem }) => {
+      .map(({ chave, rotulo, nome, valor, imagem, ativo }) => {
         const percentual = Math.round(Math.max(0, Math.min(100, valor)));
         const anterior = indicadoresAnteriores?.[chave];
         const diferenca = anterior === undefined ? 0 : percentual - anterior;
@@ -417,7 +512,7 @@ function criarIndicadores() {
         // Para a exposição, subir é ruim; para as outras, descer é ruim.
         const bom = chave === 'exposicao' ? diferenca < 0 : diferenca > 0;
         return criar('span', {
-          class: `indicador${diferenca ? ' indicador-mudou' : ''}`,
+          class: `indicador${diferenca ? ' indicador-mudou' : ''}${ativo ? ' indicador-ativo' : ''}`,
           title: `${rotulo}: ${percentual}%`,
         }, null, [
           criar('img', {
@@ -426,14 +521,17 @@ function criarIndicadores() {
             alt: '',
             'aria-hidden': 'true',
           }),
-          criar('span', {
-            class: 'indicador-trilha',
-            role: 'progressbar',
-            'aria-label': rotulo,
-            'aria-valuemin': '0',
-            'aria-valuemax': '100',
-            'aria-valuenow': String(percentual),
-          }, null, [preenchido]),
+          criar('span', { class: 'indicador-coluna' }, null, [
+            ...(nome ? [criar('span', { class: 'indicador-nome' }, nome)] : []),
+            criar('span', {
+              class: 'indicador-trilha',
+              role: 'progressbar',
+              'aria-label': rotulo,
+              'aria-valuemin': '0',
+              'aria-valuemax': '100',
+              'aria-valuenow': String(percentual),
+            }, null, [preenchido]),
+          ]),
           ...(diferenca && !reduzMovimento.matches
             ? [criar('span', {
               class: `indicador-delta ${bom ? 'indicador-delta-bom' : 'indicador-delta-ruim'}`,
@@ -455,11 +553,12 @@ function criarIndicadores() {
 
 function renderBarras() {
   barras.innerHTML = '';
-  if (rodadaAtual(conteudo, estado)?.id !== 'round2') {
+  const indicadores = listaDeIndicadores();
+  if (!indicadores) {
     indicadoresAnteriores = null;
     return;
   }
-  barras.append(criarIndicadores());
+  barras.append(criarIndicadores(indicadores));
 }
 
 // Faz o ícone do diário "pular" e acende uma bolinha até a jogadora abrir o diário.
@@ -511,7 +610,7 @@ function renderDiario() {
 }
 
 function mostrarFinal() {
-  document.body.classList.remove('na-capa');
+  document.body.classList.remove('na-capa', 'em-cutscene');
   cena.classList.remove('cena-com-imagem');
   const { final, epilogos } = calcularFinal(conteudo, estado);
   barras.innerHTML = '';
@@ -520,10 +619,14 @@ function mostrarFinal() {
   rodadaNome.replaceChildren();
   cena.innerHTML = '';
   cena.append(
-    criar('div', { class: 'cena-final' }, null, [
-      criar('h2', {}, final.titulo),
-      criar('p', {}, final.texto),
-      ...epilogos.map((e) => criar('p', { class: 'epilogo' }, `${e.nome}: ${e.texto}`)),
+    criar('div', { class: 'cena-final cena-final-ilustrada' }, null, [
+      ...(final.imagem ? [criar('img', { class: 'final-imagem', src: final.imagem, alt: '', style: `object-position:center ${final.enquadramento ?? 30}%` })] : []),
+      criar('div', { class: 'final-texto' }, null, [
+        criar('h2', {}, final.titulo),
+        criar('p', {}, final.texto),
+        criar('ul', { class: 'epilogos' }, null,
+          epilogos.map((e) => criar('li', { class: 'epilogo' }, e.texto))),
+      ]),
     ]),
   );
   opcoes.append(botao('Jogar de novo', recomecar));

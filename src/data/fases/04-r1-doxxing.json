@@ -1,0 +1,15 @@
+{
+  "id": "r1-doxxing",
+  "rodada": "round1",
+  "ordem": 4,
+  "tipo": "diagnostica",
+  "contexto": "Pergunta 4 de 5",
+  "estimulo": "Expor publicamente dados pessoais de alguém, como endereço, telefone ou escola, para intimidar, perseguir ou assediar.",
+  "termoCorreto": "doxxing",
+  "opcoes": [
+    "doxxing",
+    "deepfakes",
+    "backlash"
+  ],
+  "explicacao": "Doxxing: expor publicamente dados pessoais de alguém, como endereço, telefone ou escola, para intimidar, perseguir ou assediar."
+}
