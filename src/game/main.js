@@ -31,6 +31,38 @@ import {
 
 const CHAVE_SAVE =
   "prototipo-misoginia-v2";
+// Finais já vistos: ficam guardados à parte do save, para continuarem depois de "Jogar de novo".
+const CHAVE_FINAIS =
+  "prototipo-misoginia-finais";
+
+function finaisVistos() {
+  try {
+    const lista = JSON.parse(
+      localStorage.getItem(
+        CHAVE_FINAIS,
+      ) ?? "[]",
+    );
+    return Array.isArray(lista)
+      ? lista
+      : [];
+  } catch {
+    return [];
+  }
+}
+
+function registrarFinal(id) {
+  const lista = finaisVistos();
+  if (lista.includes(id)) return;
+  lista.push(id);
+  try {
+    localStorage.setItem(
+      CHAVE_FINAIS,
+      JSON.stringify(lista),
+    );
+  } catch {
+    /* sem armazenamento: o final só não fica registrado */
+  }
+}
 
 const $ = (id) =>
   document.getElementById(id);
@@ -53,10 +85,116 @@ const botaoMenuCreditos = $(
   "creditos-menu",
 );
 const dialogoCreditos = $("creditos");
+const dialogoFinais = $("finais");
+const listaFinais = $("finais-lista");
+const avisoDiario = $("diario-aviso");
 
 function abrirCreditos() {
   if (!dialogoCreditos.open)
     dialogoCreditos.showModal();
+}
+
+// Galeria de finais: os já vistos abrem com imagem e texto; os outros ficam bloqueados.
+function renderFinais() {
+  listaFinais.innerHTML = "";
+  const vistos = new Set(
+    finaisVistos(),
+  );
+  const todos = conteudo.finais;
+  listaFinais.append(
+    criar(
+      "p",
+      { class: "finais-contagem" },
+      `Você já viu ${vistos.size} de ${todos.length} finais.`,
+    ),
+  );
+  for (const f of todos) {
+    if (vistos.has(f.id)) {
+      listaFinais.append(
+        criar(
+          "details",
+          {
+            class:
+              "termo-glossario final-visto",
+            name: "finais",
+          },
+          null,
+          [
+            criar(
+              "summary",
+              {},
+              f.titulo,
+            ),
+            criar(
+              "div",
+              {
+                class:
+                  "termo-glossario-conteudo",
+              },
+              null,
+              [
+                ...(f.imagem
+                  ? [
+                      criar("img", {
+                        class:
+                          "final-miniatura",
+                        src: f.imagem,
+                        alt: "",
+                        style: `object-position:center ${f.enquadramento ?? 30}%`,
+                      }),
+                    ]
+                  : []),
+                criar(
+                  "section",
+                  {
+                    class:
+                      "cartao-glossario",
+                  },
+                  null,
+                  [
+                    criar(
+                      "p",
+                      {},
+                      f.texto,
+                    ),
+                  ],
+                ),
+              ],
+            ),
+          ],
+        ),
+      );
+    } else {
+      listaFinais.append(
+        criar(
+          "div",
+          {
+            class:
+              "termo-glossario termo-bloqueado",
+          },
+          null,
+          [
+            criar(
+              "span",
+              {},
+              "Final bloqueado",
+            ),
+            criar("img", {
+              src: iconeCadeado.src,
+              alt: "Bloqueado",
+              class: "cadeado",
+            }),
+          ],
+        ),
+      );
+    }
+  }
+}
+
+function abrirFinais() {
+  renderFinais();
+  if (!dialogoFinais.open)
+    dialogoFinais.showModal();
 }
 
 let estado = null; // estado do jogo (ver motor.js)
@@ -254,6 +392,19 @@ function mostrarAviso() {
     "click",
     abrirCreditos,
   );
+  const finaisBtn = criar(
+    "button",
+    {
+      type: "button",
+      class:
+        "capa-botao capa-botao-creditos capa-botao-finais",
+    },
+    "Meus finais",
+  );
+  finaisBtn.addEventListener(
+    "click",
+    abrirFinais,
+  );
   cena.append(
     criar(
       "div",
@@ -289,6 +440,9 @@ function mostrarAviso() {
         ),
         jogarBtn,
         creditosBtn,
+        ...(finaisVistos().length
+          ? [finaisBtn]
+          : []),
         criar(
           "p",
           { class: "capa-aviso" },
@@ -911,18 +1065,38 @@ function renderConversa() {
       fase.fala,
     ),
   );
+  // Depois de um erro a jogadora tem outra chance: o termo errado fica apagado.
+  const errados =
+    estado.erros?.[fase.id] ?? [];
+  if (errados.length)
+    opcoes.append(
+      criar(
+        "p",
+        {
+          class: "dica-conversa",
+          role: "status",
+        },
+        "Ainda dá para ajudar! Escolha outro termo.",
+      ),
+    );
   for (const opcao of fase.opcoes) {
+    const jaErrou = errados.includes(
+      opcao.termo,
+    );
     const b = botao(
       nomeDoTermo(opcao.termo),
       () => onConversa(opcao),
+      jaErrou,
     );
+    if (jaErrou)
+      b.classList.add("opcao-errada");
     b.dataset.termo = opcao.termo;
     opcoes.append(b);
   }
 }
 
 function onConversa(opcao) {
-  const { acertou, resposta } =
+  const { acertou, resposta, fim } =
     responderConversa(
       conteudo,
       estado,
@@ -945,7 +1119,7 @@ function onConversa(opcao) {
   );
   if (acertou && escolhida)
     explosao(escolhida);
-  resolvida = true;
+  resolvida = fim; // se ainda sobra tentativa, a conversa continua na mesma fase
   renderDiario();
   salvar();
   renderBarras(); // o coração da amiga sobe ou desce na tela
@@ -960,7 +1134,7 @@ function onConversa(opcao) {
             texto: resposta.texto,
           },
         ],
-        continuar,
+        fim ? continuar : renderFase,
       );
     },
     reduzMovimento.matches ? 300 : 1200,
@@ -1191,8 +1365,20 @@ function renderBarras() {
 }
 
 // Faz o ícone do diário "pular" e acende uma bolinha até a jogadora abrir o diário.
+let temporizadorAviso = null;
+function esconderAvisoDoDiario() {
+  clearTimeout(temporizadorAviso);
+  avisoDiario.hidden = true;
+}
+
 function chamarAtencaoDoDiario() {
   botaoDiario.dataset.novo = "sim";
+  avisoDiario.hidden = false;
+  clearTimeout(temporizadorAviso);
+  temporizadorAviso = setTimeout(
+    esconderAvisoDoDiario,
+    5000,
+  );
   if (reduzMovimento.matches) return;
   botaoDiario.classList.remove(
     "chamando",
@@ -1372,6 +1558,7 @@ function mostrarFinal() {
   );
   const { final, epilogos } =
     calcularFinal(conteudo, estado);
+  registrarFinal(final.id);
   barras.innerHTML = "";
   progressoFases.innerHTML = "";
   opcoes.innerHTML = "";
@@ -1427,6 +1614,14 @@ function mostrarFinal() {
   opcoes.append(
     botao("Jogar de novo", recomecar),
   );
+  const verFinais = botao(
+    "Meus finais",
+    abrirFinais,
+  );
+  verFinais.classList.add(
+    "opcao-secundaria",
+  );
+  opcoes.append(verFinais);
   localStorage.removeItem(CHAVE_SAVE);
 }
 
@@ -1441,6 +1636,7 @@ function recomecar() {
   termosConhecidos = null;
   rodadaExibida = null;
   delete botaoDiario.dataset.novo;
+  esconderAvisoDoDiario();
   renderDiario();
   mostrarAviso();
 }
@@ -1537,6 +1733,7 @@ $("menu-sair").addEventListener(
     fecharMenu();
     dialogoDiario.close();
     dialogoCreditos.close();
+    dialogoFinais.close();
     mostrarAviso();
   },
 );
@@ -1546,6 +1743,29 @@ $("menu-creditos").addEventListener(
     dialogoMenu.close();
     fecharMenu();
     abrirCreditos();
+  },
+);
+$("menu-finais").addEventListener(
+  "click",
+  () => {
+    dialogoMenu.close();
+    fecharMenu();
+    abrirFinais();
+  },
+);
+$("finais-fechar").addEventListener(
+  "click",
+  () => dialogoFinais.close(),
+);
+$("finais-menu").addEventListener(
+  "click",
+  abrirMenu,
+);
+dialogoFinais.addEventListener(
+  "click",
+  (evento) => {
+    if (evento.target === dialogoFinais)
+      dialogoFinais.close();
   },
 );
 $("pausa-continuar").addEventListener(
@@ -1560,6 +1780,7 @@ botaoDiario.addEventListener(
   "click",
   () => {
     delete botaoDiario.dataset.novo;
+    esconderAvisoDoDiario();
     dialogoDiario.showModal();
     botaoDiario.setAttribute(
       "aria-expanded",

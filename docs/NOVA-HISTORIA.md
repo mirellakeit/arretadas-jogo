@@ -12,7 +12,8 @@ Roteiro e ilustrações vêm da página "alta fidel" do Figma (Jogo Arretadas).
   Para ter mais perguntas, copie um desses arquivos, troque o `id`, a `ordem` e o termo (`termoCorreto`, `opcoes`, `estimulo`, `explicacao`) e ajuste "Pergunta X de N" em todas.
 - **Round 2 · Internet** — `10…12-r2-*.json`: Thalon, primo e ex da Dimitria. Cada reação mexe em Bem-estar, Rede de apoio e Exposição (▲ = +10, ▲▲ = +20, ▼ = −10).
 - **Round 3 · Vida real** — `20…22-r3-*.json`. Para cada amiga: cena em que ela fala → tela com a barra de coração e 3 termos → cena com a reação dela.
-  Acertar sobe o coração (+40) e desbloqueia o termo; errar desce (−15).
+  Acertar sobe o coração (+40) e desbloqueia o termo. Há **duas tentativas**: o primeiro erro tira só metade (−7) e a
+  amiga deixa tentar de novo (acertar na segunda rende +30); o segundo erro tira o valor cheio (−15) e encerra a conversa.
   **Regra de coerência:** todo termo que aparece nas conversas do Round 3 (o certo e os dois errados) precisa ter sido ensinado
   por uma pergunta do Round 1. `npm run validar` (e `npm test`) falham com a mensagem exata se você usar um termo que não foi ensinado,
   se o Round 1 tiver um termo (certo ou nas opções) que não volta no Round 3, e se "Pergunta X de N" não bater com a quantidade real de perguntas.
@@ -48,7 +49,7 @@ O final é escolhido pela barra mais longe do ideal (`finais.json`, campo `falha
 | Perfeito | nenhum critério falhou (`"padrao": true`): barras boas **e** pelo menos 2 das 3 amigas com coração alto |
 
 O coração de uma amiga é "alto" a partir de 50 (`CORACAO_ALTO` em `motor.js`; é o mesmo corte do epílogo bom dela).
-Acertar o termo dá +40, errar tira 15, e todas começam em 30. Ou seja: para o final perfeito é preciso acertar
+Acertar o termo dá +40 (+30 se for na segunda tentativa), o primeiro erro tira 7, o segundo tira 15, e todas começam em 30. Ou seja: para o final perfeito é preciso acertar
 o termo de pelo menos 2 amigas. No `finais.json` isso é o critério `{ "chave": "amigasProximas", "minimo": 2, "peso": 8 }`:
 o "peso" faz cada amiga que falta valer 8 pontos de barra na disputa contra as outras falhas (valor calibrado
 simulando os 19.683 caminhos: com peso maior, o coração engole todos os outros finais).
@@ -65,3 +66,9 @@ antes da fase, com a seta `>` para avançar. Cenas ou finais com `"provisoria": 
 ## Arquivos antigos
 
 Arquivos com `"obsoleta": true` são ignorados pelo jogo e podem ser apagados (versões anteriores de fases e inimigos).
+
+## Telas extras
+
+- **Meus finais:** galeria aberta pelo menu (e pela capa, depois do primeiro final). Mostra os finais já vistos, com imagem e texto, e deixa
+  os outros bloqueados. O registro fica no aparelho (`prototipo-misoginia-finais`) e não some com "Jogar de novo".
+- **Glossário:** o botão do topo traz o nome "Glossário" e, quando um termo novo é liberado, aparece o aviso "Novo termo no glossário!".

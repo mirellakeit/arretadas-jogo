@@ -121,15 +121,43 @@ test('responder a conversa muda o coração da amiga e só o acerto desbloqueia 
   const certo = { termo: 'masculinismo', coracao: 40, resposta: { texto: 'isso' } };
   const errado = { termo: 'patriarcado', coracao: -15, resposta: { texto: 'não' } };
 
-  const r1 = responderConversa(c, e, fase, errado);
-  assert.equal(r1.acertou, false);
-  assert.equal(e.coracoes.ana, 35);
-  assert.deepEqual(e.diario, []);
-
-  const r2 = responderConversa(c, e, fase, certo);
-  assert.equal(r2.acertou, true);
-  assert.equal(e.coracoes.ana, 75);
+  const r1 = responderConversa(c, e, fase, certo);
+  assert.equal(r1.acertou, true);
+  assert.equal(r1.fim, true);
+  assert.equal(e.coracoes.ana, 90);
   assert.deepEqual(e.diario, ['masculinismo']);
+
+  const e2 = criarEstado(c);
+  const r2 = responderConversa(c, e2, fase, errado);
+  assert.equal(r2.acertou, false);
+  assert.deepEqual(e2.diario, []);
+});
+
+test('na conversa o primeiro erro custa metade e permite tentar de novo', () => {
+  const c = conteudoDeExemplo();
+  const fase = { id: 'conv', amiga: 'ana', termoCorreto: 'masculinismo' };
+  const certo = { termo: 'masculinismo', coracao: 40, resposta: { texto: 'isso' } };
+  const err1 = { termo: 'patriarcado', coracao: -15, resposta: { texto: 'não' } };
+  const err2 = { termo: 'sexismo', coracao: -15, resposta: { texto: 'não' } };
+
+  // erra uma vez e acerta na segunda: 50 - 7 + 30
+  const e = criarEstado(c);
+  const r1 = responderConversa(c, e, fase, err1);
+  assert.equal(r1.fim, false);
+  assert.equal(e.coracoes.ana, 43);
+  assert.deepEqual(r1.errados, ['patriarcado']);
+  const r2 = responderConversa(c, e, fase, certo);
+  assert.equal(r2.fim, true);
+  assert.equal(e.coracoes.ana, 73);
+  assert.deepEqual(e.diario, ['masculinismo']);
+
+  // erra duas vezes: a conversa termina e o segundo erro custa o valor cheio
+  const f = criarEstado(c);
+  responderConversa(c, f, fase, err1);
+  const r3 = responderConversa(c, f, fase, err2);
+  assert.equal(r3.fim, true);
+  assert.equal(f.coracoes.ana, 28);
+  assert.deepEqual(f.diario, []);
 });
 
 test('a escolha da fase dupla sobrevive a salvar e carregar', () => {

@@ -299,16 +299,30 @@ export function responderFase(
 // --- Fase de conversa (Round 3) ---
 // A jogadora escolhe o termo que nomeia o que a amiga viveu. Cada opção traz o quanto o
 // coração da amiga muda ("coracao") e a resposta dela ("resposta"). Acertar desbloqueia o termo.
+// Há duas tentativas: o primeiro erro custa só metade do coração e deixa tentar de novo; acertar
+// na segunda tentativa rende 3/4 do coração; o segundo erro custa o valor inteiro e encerra a conversa.
+export const TENTATIVAS_CONVERSA = 2;
+
 export function responderConversa(
   conteudo,
   estado,
   fase,
   opcao,
 ) {
+  estado.erros ??= {}; // saves antigos não têm este campo
+  const erros = (estado.erros[fase.id] ??= []);
   const acertou =
     opcao.termo === fase.termoCorreto;
-  const coracaoDelta =
+  const base =
     opcao.coracao ?? (acertou ? 40 : -15);
+  let coracaoDelta = base;
+  if (acertou && erros.length > 0)
+    coracaoDelta = Math.round(base * 0.75);
+  if (!acertou) {
+    if (erros.length < TENTATIVAS_CONVERSA - 1)
+      coracaoDelta = Math.trunc(base / 2);
+    erros.push(opcao.termo);
+  }
   estado.coracoes[fase.amiga] = limitar(
     estado.coracoes[fase.amiga] +
       coracaoDelta,
@@ -330,6 +344,9 @@ export function responderConversa(
     acertou,
     coracaoDelta,
     resposta: opcao.resposta,
+    // a conversa só continua se errou e ainda sobra tentativa
+    fim: acertou || erros.length >= TENTATIVAS_CONVERSA,
+    errados: [...erros],
   };
 }
 

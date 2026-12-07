@@ -34,7 +34,9 @@ import logoArretadas from '../assets/logo_arretadas.svg';
         aria-expanded="false"
       >
         <img src={iconeDiario.src} alt="" />
+        <span class="rotulo-diario">Glossário</span>
       </button>
+      <p id="diario-aviso" class="diario-aviso" role="status" hidden>Novo termo no glossário!</p>
     </header>
 
     <main class="jogo">
@@ -59,6 +61,7 @@ import logoArretadas from '../assets/logo_arretadas.svg';
         <img class="menu-ilustracao" src={computador.src} alt="" aria-hidden="true" />
         <div class="menu-acoes">
           <button id="menu-creditos" class="menu-acao menu-acao-principal" type="button">Ver créditos</button>
+          <button id="menu-finais" class="menu-acao menu-acao-secundaria" type="button">Meus finais</button>
           <button id="menu-sair" class="menu-acao menu-acao-secundaria" type="button">Sair</button>
           <button id="menu-pausar" class="menu-acao menu-acao-terciaria" type="button">Pausar</button>
         </div>
@@ -79,6 +82,20 @@ import logoArretadas from '../assets/logo_arretadas.svg';
         <p class="vazio">Nenhum termo ainda.</p>
       </div>
       <h2 id="diario-titulo">GLOSSÁRIO</h2>
+    </dialog>
+
+    <dialog id="finais" class="diario finais" aria-labelledby="finais-titulo">
+      <header class="diario-cabecalho">
+        <button id="finais-menu" type="button" aria-label="Abrir menu" aria-haspopup="dialog" aria-controls="menu-lateral">
+          <span class="icone-opcoes" aria-hidden="true"></span>
+        </button>
+        <span class="logo-mascarado diario-logo" role="img" aria-label="Arretadas em rede"></span>
+        <button id="finais-fechar" type="button" aria-label="Voltar">
+          <span class="icone-voltar" aria-hidden="true"></span>
+        </button>
+      </header>
+      <div id="finais-lista" aria-label="Finais do jogo"></div>
+      <h2 id="finais-titulo">MEUS FINAIS</h2>
     </dialog>
 
     <dialog id="creditos" class="creditos" aria-labelledby="creditos-titulo">

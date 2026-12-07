@@ -285,15 +285,22 @@ dialog button:active:not(:disabled) {
   animation: destaque-termo 1.4s ease-in-out 0.4s 3;
 }
 .diario[open] #diario-termos > *,
-.menu-lateral[open] .menu-acao {
+.menu-lateral[open] .menu-acao,
+.diario[open] #finais-lista > * {
   animation: subir 0.4s var(--suave) backwards;
 }
-.diario[open] #diario-termos > :nth-child(1) { animation-delay: 0.1s; }
-.diario[open] #diario-termos > :nth-child(2) { animation-delay: 0.15s; }
-.diario[open] #diario-termos > :nth-child(3) { animation-delay: 0.2s; }
-.diario[open] #diario-termos > :nth-child(4) { animation-delay: 0.25s; }
-.diario[open] #diario-termos > :nth-child(5) { animation-delay: 0.3s; }
-.diario[open] #diario-termos > :nth-child(n + 6) { animation-delay: 0.35s; }
+.diario[open] #diario-termos > :nth-child(1),
+.diario[open] #finais-lista > :nth-child(1)  { animation-delay: 0.1s; }
+.diario[open] #diario-termos > :nth-child(2),
+.diario[open] #finais-lista > :nth-child(2)  { animation-delay: 0.15s; }
+.diario[open] #diario-termos > :nth-child(3),
+.diario[open] #finais-lista > :nth-child(3)  { animation-delay: 0.2s; }
+.diario[open] #diario-termos > :nth-child(4),
+.diario[open] #finais-lista > :nth-child(4)  { animation-delay: 0.25s; }
+.diario[open] #diario-termos > :nth-child(5),
+.diario[open] #finais-lista > :nth-child(5)  { animation-delay: 0.3s; }
+.diario[open] #diario-termos > :nth-child(n + 6),
+.diario[open] #finais-lista > :nth-child(n + 6)  { animation-delay: 0.35s; }
 .menu-lateral[open] .menu-acao:nth-of-type(1) { animation-delay: 0.12s; }
 .menu-lateral[open] .menu-acao:nth-of-type(2) { animation-delay: 0.18s; }
 .menu-lateral[open] .menu-acao:nth-of-type(3) { animation-delay: 0.24s; }
