@@ -1,0 +1,34 @@
+{
+  "id": "r2-eco-thalon-amiga",
+  "rodada": "round2",
+  "ordem": 0,
+  "tipo": "encontro",
+  "agendada": true,
+  "inimigo": "thalon-amiga",
+  "contexto": "Eco · Thalon está atacando a amiga que falou por você",
+  "respostas": [
+    {
+      "texto": "Agradecer à amiga e ajudar a denunciar o comentário",
+      "efeitos": {
+        "redeApoio": 10,
+        "exposicao": 10
+      },
+      "resultado": "Vocês denunciam juntas e se sentem mais fortes."
+    },
+    {
+      "texto": "Pedir para a amiga não responder e deixar esfriar",
+      "efeitos": {
+        "exposicao": -10
+      },
+      "resultado": "O assunto esfria, mas fica um gosto amargo."
+    },
+    {
+      "texto": "Chamar o grupo de amigas para responder junto",
+      "efeitos": {
+        "redeApoio": 20,
+        "exposicao": 20
+      },
+      "resultado": "Muita gente fica do seu lado, e a discussão ganha escala."
+    }
+  ]
+}

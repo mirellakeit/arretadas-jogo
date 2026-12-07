@@ -1,0 +1,15 @@
+{
+  "id": "r1-machosfera",
+  "rodada": "round1",
+  "ordem": 6,
+  "tipo": "diagnostica",
+  "contexto": "Pergunta 6 de 6",
+  "estimulo": "Conjunto de comunidades, fóruns, canais e influenciadores online que espalham ideias misóginas e antifeministas, culpando as mulheres por frustrações masculinas.",
+  "termoCorreto": "machosfera",
+  "opcoes": [
+    "machosfera",
+    "masculinismo",
+    "gaslighting"
+  ],
+  "explicacao": "Machosfera: conjunto de comunidades, fóruns, canais e influenciadores online que espalham ideias misóginas e antifeministas, culpando as mulheres por frustrações masculinas."
+}

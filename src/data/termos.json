@@ -1,7 +1,7 @@
 {
   "gaslighting": {
     "nome": "Gaslighting",
-    "definicao": "Manipulação emocional que tenta fazer uma mulher duvidar da própria memória, percepção ou sanidade, negando o que aconteceu ou dizendo que ela está exagerando.",
+    "definicao": "Forma de manipulação psicológica na qual uma pessoa tenta fazer com que a outra duvide da própria realidade, negando fatos, memórias e percepções.",
     "exemplo": {
       "fala": "“Você está agindo como uma louca.”",
       "contexto": "Ao ouvir repetidamente que os fatos não aconteceram, a pessoa começa a duvidar do que viveu."
@@ -9,7 +9,7 @@
   },
   "mansplaining": {
     "nome": "Mansplaining",
-    "definicao": "Explicar algo a uma mulher de forma condescendente, supondo que ela não entende o assunto, mesmo quando ela já o domina.",
+    "definicao": "Explicar algo a uma mulher de forma condescendente, supondo que ela não entende do assunto, mesmo quando ela o domina.",
     "exemplo": {
       "fala": "“Deixa que eu explico, você não entende disso.”",
       "contexto": "Durante uma reunião, um homem explica o básico de um assunto a uma colega que já domina o tema, ignorando o que ela acabou de dizer."
@@ -25,7 +25,7 @@
   },
   "sexismo": {
     "nome": "Sexismo",
-    "definicao": "Preconceito ou discriminação baseada no gênero, que desvaloriza ou limita uma pessoa por ser mulher.",
+    "definicao": "Ato de discriminação e objetificação sexual: reduzir alguém ou um grupo apenas ao seu gênero ou à sua orientação sexual, desvalorizando ou limitando a pessoa por isso.",
     "exemplo": {
       "fala": "“Mulher não sabe jogar.”",
       "contexto": "A fala desqualifica a jogadora por ser mulher, em vez de considerar suas habilidades."
@@ -45,6 +45,78 @@
     "exemplo": {
       "fala": "“Agora que acordei, sei que mulheres são inferiores.”",
       "contexto": "Em um fórum, alguém usa a ideia de estar “desperto” para justificar hostilidade contra mulheres."
+    }
+  },
+  "bropriating": {
+    "nome": "Bropriating",
+    "definicao": "Quando um homem se apropria da ideia ou do trabalho de uma mulher e fica com o crédito, muitas vezes repetindo o que ela disse com outras palavras.",
+    "exemplo": {
+      "fala": "“Como eu estava dizendo…” (repetindo a ideia que ela já tinha apresentado).",
+      "contexto": "Em uma apresentação, o colega reformula as ideias de uma colega e é elogiado como se fossem dele."
+    }
+  },
+  "machosfera": {
+    "nome": "Machosfera",
+    "definicao": "Conjunto de comunidades, fóruns, canais e influenciadores online que espalham ideias misóginas e antifeministas, culpando as mulheres por frustrações masculinas.",
+    "exemplo": {
+      "fala": "“Mulher só quer se aproveitar de homem.”",
+      "contexto": "Alguém usa uma recusa para generalizar e hostilizar todas as mulheres, repetindo discursos de comunidades misóginas."
+    }
+  },
+  "doxxing": {
+    "nome": "Doxxing",
+    "definicao": "Expor publicamente dados pessoais de alguém, como endereço, telefone ou escola, para intimidar, perseguir ou assediar.",
+    "exemplo": {
+      "fala": "“Olha onde ela mora e estuda.”",
+      "contexto": "Alguém divulga o endereço de uma mulher na internet depois de uma discussão."
+    }
+  },
+  "deepfakes": {
+    "nome": "Deepfakes",
+    "definicao": "Tipo sofisticado de manipulação digital capaz de alterar vídeos, áudios e imagens de forma extremamente realista, muitas vezes usado para humilhar mulheres.",
+    "exemplo": {
+      "fala": "“Esse vídeo é você, todo mundo vai acreditar.”",
+      "contexto": "Um rosto é colocado em um vídeo falso para constranger uma mulher."
+    }
+  },
+  "objetificacao": {
+    "nome": "Objetificação",
+    "definicao": "Tratar uma pessoa como objeto, reduzindo seu valor ao corpo ou à aparência e ignorando suas vontades, opiniões e sentimentos.",
+    "exemplo": {
+      "fala": "“Ela só serve para enfeitar.”",
+      "contexto": "Um comentário avalia o corpo de uma mulher como se ela fosse um produto."
+    }
+  },
+  "patriarcado": {
+    "nome": "Patriarcado",
+    "definicao": "Sistema social em que os homens concentram poder, prestígio e privilégios, enquanto as mulheres têm menos voz, autonomia e oportunidades.",
+    "exemplo": {
+      "fala": "“Isso é coisa de homem, deixa que a gente resolve.”",
+      "contexto": "A estrutura que faz com que decisões importantes sejam tomadas quase sempre por homens."
+    }
+  },
+  "misgendering": {
+    "nome": "Misgendering",
+    "definicao": "Tratar uma pessoa por pronome ou gênero diferente da identidade com que ela se identifica, seja de propósito ou sem querer.",
+    "exemplo": {
+      "fala": "“Ele… ou ela, sei lá, tanto faz.”",
+      "contexto": "Alguém insiste em chamar uma mulher trans pelo pronome masculino."
+    }
+  },
+  "masculinismo": {
+    "nome": "Masculinismo",
+    "definicao": "Movimento que se apresenta como defesa dos homens, mas rejeita direitos das mulheres e defende que elas devem ocupar lugares de submissão ao homem.",
+    "exemplo": {
+      "fala": "“O lugar natural da mulher é servir ao homem.”",
+      "contexto": "Um chefe diz em uma postagem que contrataria só homens porque mulher “não é para o mercado de trabalho”."
+    }
+  },
+  "backlash": {
+    "nome": "Backlash",
+    "definicao": "Reação contrária aos avanços de direitos e da participação das mulheres, tentando recuperar privilégios e culpar o feminismo pelos problemas.",
+    "exemplo": {
+      "fala": "“Agora mulher quer mandar em tudo.”",
+      "contexto": "Quando mulheres conquistam espaço, surgem discursos hostis para frear essa conquista."
     }
   }
 }

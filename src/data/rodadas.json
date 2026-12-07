@@ -1,22 +1,29 @@
 [
   {
     "id": "round1",
-    "nome": "Round 1 · Reconhecer",
+    "nome": "Round 1 · Tutorial",
     "subtitulo": "Identificando a Misoginia",
-    "visiveis": ["conhecimento"],
-    "fim": { "conhecimento": 10 },
+    "visiveis": [
+      "conhecimento"
+    ],
     "ciclo": false
   },
   {
     "id": "round2",
-    "nome": "Round 2 · Reagir",
+    "nome": "Round 2 · Internet",
     "subtitulo": "Misoginia nas Redes",
-    "visiveis": ["bemEstar", "redeApoio", "exposicao"]
+    "visiveis": [
+      "bemEstar",
+      "redeApoio",
+      "exposicao"
+    ]
   },
   {
     "id": "round3",
-    "nome": "Round 3 · Cuidar",
-    "subtitulo": "Fora das Redes",
-    "visiveis": ["coracoes", "bemEstar"]
+    "nome": "Round 3 · Vida real",
+    "subtitulo": "Misoginia no Dia a dia",
+    "visiveis": [
+      "coracoes"
+    ]
   }
 ]

@@ -1,0 +1,45 @@
+{
+  "id": "r3-dimitria",
+  "rodada": "round3",
+  "ordem": 3,
+  "tipo": "conversa",
+  "amiga": "dimitria",
+  "contexto": "Conversa com Dimitria",
+  "pergunta": {
+    "imagem": "/imagens/personagens/dimitria-neutra.webp",
+    "nome": "Dimitria",
+    "texto": "Um menino que eu nunca vi me pediu em namoro com um relógio? E quando recusei, ele disse que mulheres só querem se aproveitar dos homens!"
+  },
+  "imagem": "/imagens/personagens/dimitria-neutra.webp",
+  "fala": "Um menino que eu nunca vi me pediu em namoro com um relógio? E quando recusei, ele disse que mulheres só querem se aproveitar dos homens!",
+  "termoCorreto": "machosfera",
+  "opcoes": [
+    {
+      "termo": "machosfera",
+      "coracao": 40,
+      "resposta": {
+        "imagem": "/imagens/personagens/dimitria-reacao-1.webp",
+        "nome": "Dimitria",
+        "texto": "Exatamente! Que cara otário, vou levar esse tópico na próxima reunião do conselho estudantil."
+      }
+    },
+    {
+      "termo": "sexismo",
+      "coracao": -15,
+      "resposta": {
+        "imagem": "/imagens/personagens/dimitria-reacao-2.webp",
+        "nome": "Dimitria",
+        "texto": "Realmente, foi sim. Mas acho que existe outro termo mais semelhante..."
+      }
+    },
+    {
+      "termo": "masculinismo",
+      "coracao": -15,
+      "resposta": {
+        "imagem": "/imagens/personagens/dimitria-reacao-2.webp",
+        "nome": "Dimitria",
+        "texto": "Ele mudou mesmo da água para o veneno! Mas isso me lembrou daquele movimento que diz defender os homens e quer as mulheres submissas... não sei, parece outra coisa."
+      }
+    }
+  ]
+}

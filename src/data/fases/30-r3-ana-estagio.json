@@ -1,44 +1,4 @@
 {
-  "id": "r3-ana-estagio",
-  "rodada": "round3",
-  "ordem": 1,
-  "tipo": "conversa",
-  "amiga": "ana",
-  "contexto": "Intervalo do estágio",
-  "fala": "Um colega me interrompeu durante a reunião. Pela terceira vez essa semana.",
-  "termoCorreto": "manterrupting",
-  "opcoes": [
-    {
-      "tipo": "ouvir",
-      "texto": "Ouvir e perguntar o que aconteceu",
-      "coracao": 10,
-      "efeitos": { "bemEstar": -2 },
-      "resultado": "Ela conta que ele repetiu a ideia dela como se fosse dele."
-    },
-    {
-      "tipo": "dar_nome",
-      "termo": "manterrupting",
-      "texto": "Nomear: interrupção repetida",
-      "coracao": 5,
-      "resultado": "Ela respira aliviada: alguém entendeu o que acontece. Ela quer saber o que fazer.",
-      "resultadoErro": "Ela responde: “não acho que se encaixe, mas obrigada.”",
-      "efeitos": { "bemEstar": -2 }
-    },
-    {
-      "tipo": "dar_nome",
-      "termo": "gaslighting",
-      "texto": "Nomear: gaslighting",
-      "resultado": "Ela responde: “não acho que se encaixe, mas obrigada.”",
-      "resultadoErro": "Ela responde: “não acho que se encaixe, mas obrigada.”",
-      "efeitos": { "bemEstar": -2 }
-    },
-    {
-      "tipo": "agir_junto",
-      "texto": "Agir junto: anotar as datas e levar o caso à coordenação",
-      "exigeProva": true,
-      "coracao": 15,
-      "efeitos": { "bemEstar": -3, "redeApoio": 5 },
-      "resultado": "Vocês levam o caso juntas à coordenação. Ela se sente acompanhada."
-    }
-  ]
+  "obsoleta": true,
+  "aviso": "Arquivo da versão anterior do jogo. Não é mais usado; pode apagar."
 }

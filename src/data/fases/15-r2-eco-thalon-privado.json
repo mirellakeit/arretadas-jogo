@@ -1,0 +1,32 @@
+{
+  "id": "r2-eco-thalon-privado",
+  "rodada": "round2",
+  "ordem": 0,
+  "tipo": "encontro",
+  "agendada": true,
+  "inimigo": "thalon-dm",
+  "contexto": "Eco · Thalon respondeu na sua mensagem direta",
+  "respostas": [
+    {
+      "texto": "Responder uma vez, com calma, e bloquear",
+      "efeitos": {
+        "bemEstar": 10
+      },
+      "resultado": "Você encerra a conversa do seu jeito e respira aliviada."
+    },
+    {
+      "texto": "Mostrar a conversa a uma amiga antes de responder",
+      "efeitos": {
+        "redeApoio": 10
+      },
+      "resultado": "Sua amiga confirma que isso foi desrespeito e você não está exagerando."
+    },
+    {
+      "texto": "Pedir desculpa para acabar logo com isso",
+      "efeitos": {
+        "bemEstar": -10
+      },
+      "resultado": "A conversa acaba, mas você fica com a sensação de ter cedido."
+    }
+  ]
+}

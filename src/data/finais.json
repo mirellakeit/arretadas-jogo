@@ -1,20 +1,40 @@
 [
   {
-    "id": "final-a",
-    "titulo": "Rede de cuidado",
-    "texto": "Você não está sozinha. Suas amigas estão do seu lado, e você aprendeu a nomear o que vive.",
-    "condicao": { "bemEstar": ">50", "redeApoio": ">50", "exposicao": "<50" }
+    "id": "final-bem-estar",
+    "titulo": "Você não está sozinha",
+    "texto": "Depois de tantas lutas sozinha, sua família e suas amigas ficam preocupadas com você. Elas aparecem na sua casa e te abraçam, lembrando que você não está sozinha e que se cuidar também é importante.",
+    "imagem": "/imagens/cenas/final-bem-estar-banco.webp",
+    "falha": {
+      "chave": "bemEstar",
+      "minimo": 60
+    }
   },
   {
-    "id": "final-b",
-    "titulo": "Em pé, mas exposta",
-    "texto": "Você se sente bem, mas a exposição ainda pesa. A história continua, com mais cuidado.",
-    "condicao": { "bemEstar": ">50" }
+    "id": "final-rede-apoio",
+    "titulo": "Colo de mãe",
+    "texto": "Sentindo-se sozinha e incapaz, você é notada pela sua mãe, que te conforta e lembra que sua família e suas amigas sempre estarão do seu lado. Ela faz o seu lanche favorito e assiste a um dos seus filmes preferidos com você.",
+    "imagem": "/imagens/cenas/final-rede-apoio-sala.webp",
+    "falha": [
+      { "chave": "redeApoio", "minimo": 70 },
+      { "chave": "amigasProximas", "minimo": 2, "peso": 8 }
+    ]
   },
   {
-    "id": "final-c",
-    "titulo": "Cansada",
-    "texto": "Você chegou ao fim da história esgotada. Pedir ajuda não é fraqueza, e a sua história também merece cuidado.",
+    "id": "final-exposicao",
+    "titulo": "Desligar para recompor",
+    "texto": "Depois de se expor muito na internet, entre argumentos, bloqueios e brigas, você decide se desligar um pouco e se recompor. Sai com as amigas para aliviar a cabeça e se distanciar da toxicidade das redes.",
+    "imagem": "/imagens/cenas/pescando.webp",
+    "falha": {
+      "chave": "exposicao",
+      "maximo": 40
+    },
+    "enquadramento": 72
+  },
+  {
+    "id": "final-perfeito",
+    "titulo": "Arretadas de verdade",
+    "texto": "Assim que concluiu o curso e ganhou o certificado, Melissa foi comemorar com as amigas que ajudou e que a apoiaram nos momentos difíceis. Pensou: comecei o curso de forma egoísta, mas ainda bem que o fiz! Agora posso defender minhas amigas, minha família e a mim de ameaças, discursos de ódio e microagressões online. Sempre é bom cuidar de si e de quem amamos.",
+    "imagem": "/imagens/cenas/final-amigas.webp",
     "padrao": true
   }
 ]

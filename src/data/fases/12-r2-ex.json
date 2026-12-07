@@ -1,0 +1,42 @@
+{
+  "id": "r2-ex",
+  "rodada": "round2",
+  "ordem": 3,
+  "tipo": "encontro",
+  "cenas": [
+    {
+      "imagem": "/imagens/personagens/dimitria-neutra.webp",
+      "nome": "Dimitria",
+      "texto": "Meu ex viu meu post desabafando sobre ele no insta! Ele tá me enchendo de mensagens falando que eu inventei tudo aquilo por atenção."
+    }
+  ],
+  "inimigo": "ex-dimitria",
+  "contexto": "Comentário no post da Dimitria",
+  "respostas": [
+    {
+      "texto": "Defender a Dimitria nos comentários: ele não manda nas memórias dela",
+      "efeitos": {
+        "bemEstar": 10,
+        "redeApoio": 20,
+        "exposicao": 20
+      },
+      "resultado": "Dimitria se sente acolhida, e você entra de vez na discussão."
+    },
+    {
+      "texto": "Dizer para ele ficar quieto",
+      "efeitos": {
+        "exposicao": 10,
+        "bemEstar": -10,
+        "redeApoio": 10
+      },
+      "resultado": "Ele rebate, e a discussão toma um pouco do seu dia."
+    },
+    {
+      "texto": "Pedir para a Dimitria apagar o comentário dele no post",
+      "efeitos": {
+        "redeApoio": 10
+      },
+      "resultado": "Vocês tiram o comentário do ar e combinam de conversar com calma."
+    }
+  ]
+}

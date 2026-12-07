@@ -1,47 +1,4 @@
 {
-  "id": "r2-dupla-dm",
-  "rodada": "round2",
-  "ordem": 4,
-  "tipo": "encontro",
-  "inimigo": "colega-grupo",
-  "contexto": "Mensagem direta depois de você discordar no grupo de estudos",
-  "dupla": {
-    "pergunta": "Qual é o padrão nessa mensagem?",
-    "opcoes": ["gaslighting", "mansplaining", "sexismo", "redpill"],
-    "correto": "gaslighting"
-  },
-  "respostas": [
-    {
-      "texto": "Pedir desculpa para acalmar",
-      "efeitos": { "bemEstar": -10 },
-      "resultado": "Ele insiste mais tarde. Você sente que cedeu."
-    },
-    {
-      "texto": "Responder uma vez, com firmeza, e silenciar",
-      "efeitos": { "bemEstar": 5 },
-      "resultado": "Você fala uma vez e encerra a conversa."
-    },
-    {
-      "texto": "Mostrar a conversa a uma amiga antes de responder",
-      "efeitos": { "redeApoio": 10, "bemEstar": -3 },
-      "resultado": "Você não está sozinha nisso."
-    }
-  ],
-  "respostasSemPista": [
-    {
-      "texto": "Pedir desculpa para acalmar",
-      "efeitos": { "bemEstar": -10 },
-      "resultado": "Você não reconheceu o padrão e cedeu."
-    },
-    {
-      "texto": "Responder uma vez, com firmeza, e silenciar",
-      "efeitos": { "bemEstar": 5 },
-      "resultado": "Você se defendeu, mesmo sem saber o nome do que acontecia."
-    },
-    {
-      "texto": "Mostrar a conversa a uma amiga antes de responder",
-      "efeitos": { "redeApoio": 10 },
-      "resultado": "Uma amiga ajudou você a ver o padrão."
-    }
-  ]
+  "obsoleta": true,
+  "aviso": "Arquivo da versão anterior do jogo. Não é mais usado; pode apagar."
 }

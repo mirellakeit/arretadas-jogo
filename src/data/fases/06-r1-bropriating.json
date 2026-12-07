@@ -1,0 +1,15 @@
+{
+  "id": "r1-bropriating",
+  "rodada": "round1",
+  "ordem": 4,
+  "tipo": "diagnostica",
+  "contexto": "Pergunta 4 de 6",
+  "estimulo": "Quando um homem se apropria da ideia ou do trabalho de uma mulher e fica com o crédito, muitas vezes repetindo o que ela disse com outras palavras.",
+  "termoCorreto": "bropriating",
+  "opcoes": [
+    "sexismo",
+    "bropriating",
+    "mansplaining"
+  ],
+  "explicacao": "Bropriating: quando um homem se apropria da ideia ou do trabalho de uma mulher e fica com o crédito, muitas vezes repetindo o que ela disse com outras palavras."
+}

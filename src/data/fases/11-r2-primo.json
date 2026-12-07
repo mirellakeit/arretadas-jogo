@@ -1,0 +1,73 @@
+{
+  "id": "r2-primo",
+  "rodada": "round2",
+  "ordem": 2,
+  "tipo": "encontro",
+  "cenas": [
+    {
+      "imagem": "/imagens/cenas/celular-primo.webp",
+      "texto": "No grupo da família, sua prima anuncia o estágio em T.I. e o primo comenta."
+    }
+  ],
+  "inimigo": "primo",
+  "contexto": "Grupo da família: sua prima anunciou o estágio em T.I.",
+  "respostas": [
+    {
+      "texto": "Responder com seriedade que sua prima, diferente dele, estuda T.I. e vai se dar muito bem no estágio",
+      "efeitos": {
+        "exposicao": 20,
+        "redeApoio": 20
+      },
+      "resultado": "A família vê que você a defende. Sua prima agradece, e a conversa esquenta no grupo.",
+      "agenda": [
+        {
+          "eco": "r2-eco-primo-grupo",
+          "apos": 2
+        },
+        {
+          "eco": "r3-eco-primo-almoco",
+          "rodada": "round3",
+          "aposNaRodada": 1
+        }
+      ]
+    },
+    {
+      "texto": "Responder com humor que foi ele quem, um dia desses, deletou o sistema operacional do computador",
+      "efeitos": {
+        "redeApoio": 20,
+        "bemEstar": 10
+      },
+      "resultado": "Todo mundo ri com você, e não dele. O clima leve te faz bem.",
+      "agenda": [
+        {
+          "eco": "r2-eco-primo-grupo",
+          "apos": 2
+        },
+        {
+          "eco": "r3-eco-primo-almoco",
+          "rodada": "round3",
+          "aposNaRodada": 1
+        }
+      ]
+    },
+    {
+      "texto": "Ignorar o comentário e só mandar os parabéns para a prima",
+      "efeitos": {
+        "bemEstar": -10,
+        "exposicao": 10
+      },
+      "resultado": "Você evita a briga, mas o comentário fica ali, sem resposta.",
+      "agenda": [
+        {
+          "eco": "r2-eco-primo-grupo",
+          "apos": 2
+        },
+        {
+          "eco": "r3-eco-primo-almoco",
+          "rodada": "round3",
+          "aposNaRodada": 1
+        }
+      ]
+    }
+  ]
+}

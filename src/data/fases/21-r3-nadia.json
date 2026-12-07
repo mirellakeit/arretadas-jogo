@@ -1,0 +1,45 @@
+{
+  "id": "r3-nadia",
+  "rodada": "round3",
+  "ordem": 2,
+  "tipo": "conversa",
+  "amiga": "nadia",
+  "contexto": "Conversa com Nádia",
+  "pergunta": {
+    "imagem": "/imagens/personagens/nadia-neutra.webp",
+    "nome": "Nádia",
+    "texto": "Melissa, o Thiago ficou me interrompendo na apresentação do trabalho! Só falando o que eu disse com outras palavras! E no fim ele ainda recebeu o crédito pelas minhas ideias..."
+  },
+  "imagem": "/imagens/personagens/nadia-neutra.webp",
+  "fala": "Melissa, o Thiago ficou me interrompendo na apresentação do trabalho! Só falando o que eu disse com outras palavras! E no fim ele ainda recebeu o crédito pelas minhas ideias...",
+  "termoCorreto": "bropriating",
+  "opcoes": [
+    {
+      "termo": "mansplaining",
+      "coracao": -15,
+      "resposta": {
+        "imagem": "/imagens/personagens/nadia-reacao-2.webp",
+        "nome": "Nádia",
+        "texto": "Se parece, mas ele não tentou me explicar o que já sei, ele roubou minhas ideias!"
+      }
+    },
+    {
+      "termo": "bropriating",
+      "coracao": 40,
+      "resposta": {
+        "imagem": "/imagens/personagens/nadia-reacao-1.webp",
+        "nome": "Nádia",
+        "texto": "Ele adora fazer isso! Vou conversar sério com ele sobre isso e, se não resolver, vou direto na diretora! Obrigada, Melissa."
+      }
+    },
+    {
+      "termo": "gaslighting",
+      "coracao": -15,
+      "resposta": {
+        "imagem": "/imagens/personagens/nadia-reacao-2.webp",
+        "nome": "Nádia",
+        "texto": "Ele não me fez duvidar de mim, só ficou com o crédito! Deve ter um termo mais parecido com o que passei..."
+      }
+    }
+  ]
+}

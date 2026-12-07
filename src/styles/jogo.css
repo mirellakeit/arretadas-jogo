@@ -634,7 +634,8 @@ body {
   html {
     height: 100dvh;
     overflow: hidden;
-    background: var(--cinza);
+    /* Fundo decorativo atrás do "celular" (só no desktop). */
+    background: #342a43 url('/imagens/fundo-desktop.webp') center / cover no-repeat;
   }
   body {
     position: fixed;
@@ -1277,5 +1278,218 @@ dialog button:focus-visible {
   }
   #pausa {
     transform: scale(var(--escala, 1));
+  }
+}
+
+/* ---------- Round 1: a definição é a pergunta ---------- */
+.pergunta-cartao {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 12px;
+  min-height: 218px;
+  padding: 22px 24px 26px;
+}
+.pergunta-rotulo {
+  color: var(--lilas-claro);
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.pergunta-definicao {
+  margin: 0;
+  color: var(--branco);
+  font-size: 20px;
+  font-weight: 800;
+  line-height: 1.3;
+}
+.jogo:has(.feedback) .pergunta-cartao {
+  min-height: 150px;
+}
+.jogo:has(.feedback) .pergunta-definicao {
+  font-size: 17px;
+}
+
+/* ---------- Round 3: o coração das três amigas ---------- */
+.indicador-coluna {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+}
+.indicador-nome {
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1;
+  opacity: 0.7;
+}
+.indicadores-coracoes .indicador-icone {
+  flex-basis: 26px;
+  width: 26px;
+  height: 26px;
+}
+.indicadores-coracoes .indicador-trilha {
+  width: 48px;
+}
+.indicadores-coracoes .indicador:not(.indicador-ativo) {
+  opacity: 0.6;
+}
+.indicadores-coracoes .indicador-ativo .indicador-nome {
+  opacity: 1;
+  color: var(--pessego, #fad4af);
+}
+
+/* ---------- cenas em tela cheia (cutscenes) ---------- */
+body.em-cutscene .topo,
+body.em-cutscene .rodada-nome,
+body.em-cutscene .barras,
+body.em-cutscene .progresso-fases,
+body.em-cutscene .opcoes,
+body.em-cutscene .jogo::before,
+body.em-cutscene .jogo::after,
+body.em-cutscene .cena::before,
+body.em-cutscene .cena::after {
+  display: none;
+}
+body.em-cutscene .jogo {
+  min-height: 100dvh;
+  padding: 0;
+}
+body.em-cutscene .cena {
+  flex: 1;
+  min-height: 0;
+  padding-top: 0;
+  border-radius: 0;
+  background: var(--painel);
+}
+/* A cena é uma coluna: a ilustração ocupa o espaço que sobra e o texto fica logo abaixo,
+   sem cobrir a imagem (antes o painel de texto ficava por cima e cortava o desenho). */
+.cutscene {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+.cutscene-imagem {
+  display: block;
+  flex: 1 1 0;
+  width: 100%;
+  min-height: 0;
+  object-fit: cover;
+  object-position: center top;
+}
+/* Telas baixas: mostra a ilustração inteira (com faixas laterais) em vez de cortar o fundo dela. */
+@media (max-height: 700px) {
+  .cutscene-imagem {
+    object-fit: contain;
+    background: #2b1650;
+  }
+}
+/* Folga no rodapé para o selo do Netlify (plano gratuito, não dá para desativar):
+   ele fica fixo no canto inferior direito da janela e cobria a seta de avançar. */
+:root {
+  --folga-selo: 56px;
+}
+.cutscene-texto {
+  flex: none;
+  padding: 18px 26px calc(78px + var(--folga-selo));
+  background: #2b1650;
+  color: var(--branco);
+}
+.cutscene-texto strong {
+  display: block;
+  margin-bottom: 10px;
+  font-size: 22px;
+  font-weight: 800;
+  line-height: 1.1;
+}
+.cutscene-texto p {
+  margin: 0;
+  font-size: 17px;
+  font-weight: 600;
+  line-height: 1.3;
+}
+.cutscene-seta {
+  position: absolute;
+  right: 18px;
+  bottom: calc(16px + var(--folga-selo));
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--branco);
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.cutscene-seta svg {
+  width: 34px;
+  height: 34px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 3.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+/* Sem o círculo ao redor da seta: o foco do teclado aparece só como a seta em creme. */
+.cutscene-seta:focus,
+.cutscene-seta:focus-visible {
+  outline: none;
+}
+.cutscene-seta:focus-visible {
+  color: var(--creme-texto);
+}
+
+/* ---------- final com ilustração ---------- */
+.cena-final-ilustrada {
+  padding: 0;
+}
+.final-imagem {
+  display: block;
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+  object-position: center 30%;
+}
+.final-texto {
+  padding: 16px 20px 20px;
+}
+.cena-final-ilustrada h2 {
+  margin-bottom: 8px;
+  font-size: 22px;
+}
+.cena-final-ilustrada p {
+  margin-bottom: 0;
+  font-size: 15px;
+  line-height: 1.4;
+}
+.epilogos {
+  display: grid;
+  gap: 6px;
+  margin: 12px 0 0;
+  padding: 12px 0 0;
+  border-top: 1px solid #ffffff2e;
+  list-style: none;
+}
+.epilogo {
+  color: var(--lilas-claro);
+  font-size: 13px;
+  line-height: 1.3;
+}
+.epilogo-nome {
+  color: var(--creme);
+}
+
+@media (min-width: 600px) {
+  body.em-cutscene {
+    grid-template-rows: minmax(0, 1fr);
+  }
+  body.em-cutscene .jogo {
+    min-height: 0;
   }
 }

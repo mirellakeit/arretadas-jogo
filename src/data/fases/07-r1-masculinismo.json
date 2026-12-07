@@ -1,0 +1,15 @@
+{
+  "id": "r1-masculinismo",
+  "rodada": "round1",
+  "ordem": 5,
+  "tipo": "diagnostica",
+  "contexto": "Pergunta 5 de 6",
+  "estimulo": "Movimento que se apresenta como defesa dos homens, mas rejeita direitos das mulheres e defende que elas devem ocupar lugares de submissão ao homem.",
+  "termoCorreto": "masculinismo",
+  "opcoes": [
+    "sexismo",
+    "masculinismo",
+    "machosfera"
+  ],
+  "explicacao": "Masculinismo: movimento que se apresenta como defesa dos homens, mas rejeita direitos das mulheres e defende que elas devem ocupar lugares de submissão ao homem."
+}

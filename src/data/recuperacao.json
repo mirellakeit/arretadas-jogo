@@ -1,0 +1,32 @@
+{
+  "limiar": 5,
+  "titulo": "Bem-estar baixo. Você quer:",
+  "imagem": "/imagens/cenas/praia.svg",
+  "opcoes": [
+    {
+      "texto": "Ir à praia com as amigas",
+      "efeitos": { "bemEstar": 25, "exposicao": 10 },
+      "resultado": "Você descansa, mas a exposição cresce enquanto você está fora."
+    },
+    {
+      "texto": "Continuar assistindo sua série",
+      "efeitos": { "bemEstar": 15, "redeApoio": -5 },
+      "resultado": "Você se distrai, mas perde o fio das conversas."
+    },
+    {
+      "texto": "Terminar de ler o livro",
+      "efeitos": { "bemEstar": 20 },
+      "resultado": "Você se reorganiza sozinha, no seu tempo."
+    },
+    {
+      "texto": "Passar tempo com a família",
+      "efeitos": { "bemEstar": 15, "redeApoio": 15 },
+      "resultado": "Você conta um pouco do que vive, se quiser."
+    },
+    {
+      "texto": "Seguir sem recuperar",
+      "efeitos": {},
+      "resultado": "Você decide seguir como está."
+    }
+  ]
+}

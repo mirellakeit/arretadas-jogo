@@ -3,16 +3,43 @@
   "rodada": "round1",
   "ordem": 1,
   "tipo": "diagnostica",
-  "inimigo": "lucas-dm",
-  "contexto": "DM privada",
-  "imagem": "",
-  "estimulo": "“Você tá surtando à toa, ninguém disse isso, para de inventar.”",
+  "cenas": [
+    {
+      "imagem": "/imagens/cenas/corredor.webp",
+      "texto": "Melissa está no último semestre do ensino médio e ainda precisa de horas complementares para se formar.",
+      "provisoria": true,
+      "nota": "Falta a ilustração da personagem andando no corredor da escola."
+    },
+    {
+      "imagem": "/imagens/cenas/cartaz-curso.webp",
+      "texto": "No quadro verde do corredor, um cartaz chama a atenção: o curso online Arretadas em Rede, com certificado."
+    },
+    {
+      "imagem": "/imagens/cenas/quarto.webp",
+      "texto": "Em casa, ela se inscreve e abre o curso no computador.",
+      "provisoria": true,
+      "nota": "Falta a ilustração da personagem abrindo o curso em casa."
+    },
+    {
+      "imagem": "/imagens/cenas/aula-no-computador.webp",
+      "texto": "A primeira aula ao vivo começa. O curso ensina a reconhecer termos e comportamentos misóginos, para se defender e defender quem ela ama."
+    },
+    {
+      "imagem": "/imagens/cenas/dormindo-na-aula.webp",
+      "texto": "Mas o dia foi longo... e Melissa acaba cochilando no meio da aula."
+    },
+    {
+      "imagem": "/imagens/cenas/entrega-2354.webp",
+      "texto": "Ela acorda num susto: tem uma tarefa em aberto e só faltam cinco minutos para entregar!"
+    }
+  ],
+  "contexto": "Pergunta 1 de 6",
+  "estimulo": "Forma de manipulação psicológica na qual uma pessoa tenta fazer com que a outra duvide da própria realidade.",
   "termoCorreto": "gaslighting",
   "opcoes": [
     "mansplaining",
     "gaslighting",
-    "redpill",
     "sexismo"
   ],
-  "explicacaoErro": "Aqui a pessoa tenta fazer você duvidar do que viu. Esse padrão tem nome. A mesma situação volta mais tarde."
+  "explicacao": "Gaslighting: uma forma de manipulação psicológica na qual uma pessoa tenta fazer com que a outra duvide da própria realidade."
 }

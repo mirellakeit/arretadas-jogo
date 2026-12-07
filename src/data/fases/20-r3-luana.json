@@ -1,0 +1,53 @@
+{
+  "id": "r3-luana",
+  "rodada": "round3",
+  "ordem": 1,
+  "tipo": "conversa",
+  "amiga": "luana",
+  "contexto": "Conversa com Luana",
+  "pergunta": {
+    "imagem": "/imagens/personagens/luana-neutra.webp",
+    "nome": "Luana",
+    "texto": "Amiga, achei uma postagem do meu chefe dizendo que se fosse por ele, ele nem contratava mulher!"
+  },
+  "imagem": "/imagens/personagens/luana-neutra.webp",
+  "fala": "Amiga, achei uma postagem do meu chefe dizendo que se fosse por ele, ele nem contratava mulher!",
+  "termoCorreto": "masculinismo",
+  "opcoes": [
+    {
+      "termo": "sexismo",
+      "coracao": -15,
+      "resposta": {
+        "imagem": "/imagens/personagens/luana-reacao-2.webp",
+        "nome": "Luana",
+        "texto": "Pode até ser, mas é muito geral, não é? Obrigada mesmo assim..."
+      }
+    },
+    {
+      "termo": "mansplaining",
+      "coracao": -15,
+      "resposta": {
+        "imagem": "/imagens/personagens/luana-reacao-2.webp",
+        "nome": "Luana",
+        "texto": "Acho que não, ele nem tentou me explicar nada, foi só uma postagem. Deve ser outra coisa!"
+      }
+    },
+    {
+      "termo": "masculinismo",
+      "coracao": 40,
+      "resposta": {
+        "imagem": "/imagens/personagens/luana-reacao-1.webp",
+        "nome": "Luana",
+        "texto": "Isso! Disse que o local de trabalho natural da mulher era servindo ao homem! Acredita nisso?"
+      }
+    }
+  ],
+  "cenas": [
+    {
+      "imagem": "/imagens/cenas/amigas-conversando.webp",
+      "texto": "Depois de duas semanas de curso, os desabafos das amigas passam a se encaixar nos termos que Melissa aprendeu. Hora de ajudá-las a nomear o que viveram.",
+      "provisoria": true,
+      "nota": "Faltam os quadrinhos de passagem de tempo (cena 10) e a cena de realização (cena 12) do Round 3."
+    }
+  ]
+}

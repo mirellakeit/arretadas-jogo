@@ -12,8 +12,10 @@ const modulosDeInimigos = import.meta.glob('../data/inimigos/*.json', { eager: t
 
 const porId = (lista) => Object.fromEntries(lista.map((item) => [item.id, item]));
 
-const fases = Object.keys(modulosDeFases).sort().map((caminho) => modulosDeFases[caminho]);
-const inimigos = Object.keys(modulosDeInimigos).sort().map((caminho) => modulosDeInimigos[caminho]);
+// Arquivos antigos que não puderam ser apagados ficam marcados com "obsoleta": true e são ignorados.
+const ativos = (modulos) => Object.keys(modulos).sort().map((caminho) => modulos[caminho]).filter((item) => !item.obsoleta);
+const fases = ativos(modulosDeFases);
+const inimigos = ativos(modulosDeInimigos);
 
 export const conteudo = {
   rodadas,

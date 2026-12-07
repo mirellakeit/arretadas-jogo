@@ -5,7 +5,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import {
   criarEstado, iniciarRodada, proximaFase, responderDiagnostica,
-  responderFase, calcularFinal,
+  responderFase, responderConversa, calcularFinal,
 } from '../src/game/motor.js';
 import { carregarJogo, salvarJogo } from '../src/game/salvamento.js';
 
@@ -44,14 +44,16 @@ test('acertar o termo soma conhecimento e entra no diário', () => {
   assert.deepEqual(e.diario, ['gaslighting']);
 });
 
-test('errar o termo tira conhecimento e a mesma fase volta', () => {
+test('errar o termo também desbloqueia o glossário, sem tirar conhecimento nem repetir a fase', () => {
   const c = conteudoDeExemplo();
   const e = criarEstado(c);
   iniciarRodada(c, e);
   const f = proximaFase(c, e);
-  responderDiagnostica(c, e, f, 'sexismo');
+  const { acertou } = responderDiagnostica(c, e, f, 'sexismo');
+  assert.equal(acertou, false);
   assert.equal(e.conhecimento, 0);
-  assert.ok(e.fila.includes('diag'));
+  assert.deepEqual(e.diario, ['gaslighting']);
+  assert.ok(!e.fila.includes('diag'));
 });
 
 test('bem-estar baixo não interrompe a fila normal de fases', () => {
@@ -77,13 +79,57 @@ test('um eco agendado aparece quando o contador chega ao prazo', () => {
   assert.equal(proximaFase(c, e).id, 'eco');
 });
 
-test('o final escolhido é o primeiro cuja condição bate; senão, o padrão', () => {
+test('o final segue a barra mais longe do ideal; sem falhas, vale o padrão', () => {
+  const c = conteudoDeExemplo();
+  c.finais = [
+    { id: 'be', titulo: 'BE', texto: '', falha: { chave: 'bemEstar', minimo: 60 } },
+    { id: 'ra', titulo: 'RA', texto: '', falha: { chave: 'redeApoio', minimo: 70 } },
+    { id: 'ex', titulo: 'EX', texto: '', falha: { chave: 'exposicao', maximo: 30 } },
+    { id: 'ok', titulo: 'OK', texto: '', padrao: true },
+  ];
+  const e = criarEstado(c);
+  e.bemEstar = 70; e.redeApoio = 80; e.exposicao = 10;
+  assert.equal(calcularFinal(c, e).final.id, 'ok');
+  e.bemEstar = 50;                       // falta 10
+  assert.equal(calcularFinal(c, e).final.id, 'be');
+  e.exposicao = 60;                      // falta 30: a pior
+  assert.equal(calcularFinal(c, e).final.id, 'ex');
+  e.redeApoio = 10;                      // falta 60: agora é a pior
+  assert.equal(calcularFinal(c, e).final.id, 'ra');
+});
+
+test('o coração das amigas conta: perfeito exige pelo menos duas amigas com coração alto', () => {
+  const c = conteudoDeExemplo();
+  c.personagens = ['a', 'b', 'c'].map((id) => ({ id, nome: id, coracaoInicial: 30, epilogo: { alto: 'A', baixo: 'B' } }));
+  c.finais = [
+    { id: 'ra', titulo: 'RA', texto: '', falha: [{ chave: 'redeApoio', minimo: 70 }, { chave: 'amigasProximas', minimo: 2, peso: 8 }] },
+    { id: 'ok', titulo: 'OK', texto: '', padrao: true },
+  ];
+  const e = criarEstado(c);
+  e.redeApoio = 80;                          // as barras estão boas
+  assert.equal(calcularFinal(c, e).final.id, 'ra');   // 0 amigas com coração alto
+  e.coracoes.a = 70;
+  assert.equal(calcularFinal(c, e).final.id, 'ra');   // 1 amiga ainda não basta
+  e.coracoes.b = 50;                         // 50 já conta como alto
+  assert.equal(calcularFinal(c, e).final.id, 'ok');   // 2 amigas: perfeito
+});
+
+test('responder a conversa muda o coração da amiga e só o acerto desbloqueia o termo', () => {
   const c = conteudoDeExemplo();
   const e = criarEstado(c);
-  e.bemEstar = 60;
-  assert.equal(calcularFinal(c, e).final.id, 'a');
-  e.bemEstar = 30;
-  assert.equal(calcularFinal(c, e).final.id, 'c');
+  const fase = { id: 'conv', amiga: 'ana', termoCorreto: 'masculinismo' };
+  const certo = { termo: 'masculinismo', coracao: 40, resposta: { texto: 'isso' } };
+  const errado = { termo: 'patriarcado', coracao: -15, resposta: { texto: 'não' } };
+
+  const r1 = responderConversa(c, e, fase, errado);
+  assert.equal(r1.acertou, false);
+  assert.equal(e.coracoes.ana, 35);
+  assert.deepEqual(e.diario, []);
+
+  const r2 = responderConversa(c, e, fase, certo);
+  assert.equal(r2.acertou, true);
+  assert.equal(e.coracoes.ana, 75);
+  assert.deepEqual(e.diario, ['masculinismo']);
 });
 
 test('a escolha da fase dupla sobrevive a salvar e carregar', () => {
@@ -144,4 +190,38 @@ test('a rodada diagnóstica não repete as fases depois de respondê-las correta
   }
 
   assert.equal(proximaFase(conteudo, estado)?.id, undefined);
+});
+
+test('uma resposta pode agendar vários ecos, e um eco de rodada só aparece nela', () => {
+  const fases = [
+    { id: 'a', rodada: 'r1', ordem: 1, tipo: 'encontro', respostas: [] },
+    { id: 'b', rodada: 'r1', ordem: 2, tipo: 'encontro', respostas: [] },
+    { id: 'c', rodada: 'r2', ordem: 1, tipo: 'encontro', respostas: [] },
+    { id: 'd', rodada: 'r2', ordem: 2, tipo: 'encontro', respostas: [] },
+    { id: 'eco-r1', rodada: 'r1', agendada: true, tipo: 'encontro', respostas: [] },
+    { id: 'eco-r2', rodada: 'r2', agendada: true, tipo: 'encontro', respostas: [] },
+  ];
+  const c = {
+    rodadas: [{ id: 'r1' }, { id: 'r2' }],
+    fases,
+    fasesPorId: Object.fromEntries(fases.map((f) => [f.id, f])),
+    personagens: [],
+    finais: [],
+    termos: {},
+  };
+  const e = criarEstado(c);
+  iniciarRodada(c, e);
+  const a = proximaFase(c, e);
+  responderFase(c, e, a, {
+    texto: 'x', efeitos: {}, resultado: '',
+    agenda: [{ eco: 'eco-r1', apos: 1 }, { eco: 'eco-r2', rodada: 'r2', aposNaRodada: 1 }],
+  });
+  assert.equal(e.agenda.length, 2);
+  assert.equal(proximaFase(c, e).id, 'b');          // ainda não venceu o eco da rodada 1
+  responderFase(c, e, c.fasesPorId.b, { texto: 'y', efeitos: {}, resultado: '' });
+  assert.equal(proximaFase(c, e).id, 'eco-r1');     // venceu: 1 fase depois da escolha
+  responderFase(c, e, c.fasesPorId['eco-r1'], { texto: 'z', efeitos: {}, resultado: '' });
+  assert.equal(proximaFase(c, e).id, 'c');          // rodada 2 começa; o eco dela ainda espera 1 fase
+  responderFase(c, e, c.fasesPorId.c, { texto: 'w', efeitos: {}, resultado: '' });
+  assert.equal(proximaFase(c, e).id, 'eco-r2');
 });

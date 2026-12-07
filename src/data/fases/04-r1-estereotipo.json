@@ -1,18 +1,4 @@
 {
-  "id": "r1-estereotipo",
-  "rodada": "round1",
-  "ordem": 4,
-  "tipo": "diagnostica",
-  "inimigo": "perfil-feed",
-  "contexto": "Feed público",
-  "imagem": "",
-  "estimulo": "“Não sei, ela não parece muito confiável pra falar de tecnologia.”",
-  "termoCorreto": "estereotipo",
-  "opcoes": [
-    "estereotipo",
-    "gaslighting",
-    "manterrupting",
-    "redpill"
-  ],
-  "explicacaoErro": "A pessoa julga a opinião pelo grupo ao qual você pertence, e não pelo que você disse. A mesma situação volta mais tarde."
+  "obsoleta": true,
+  "aviso": "Arquivo da versão anterior do jogo. Não é mais usado; pode apagar."
 }
