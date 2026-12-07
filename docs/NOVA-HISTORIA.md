@@ -72,3 +72,11 @@ Arquivos com `"obsoleta": true` são ignorados pelo jogo e podem ser apagados (v
 - **Meus finais:** galeria aberta pelo menu (e pela capa, depois do primeiro final). Mostra os finais já vistos, com imagem e texto, e deixa
   os outros bloqueados. O registro fica no aparelho (`prototipo-misoginia-finais`) e não some com "Jogar de novo".
 - **Glossário:** o botão do topo traz o nome "Glossário" e, quando um termo novo é liberado, aparece o aviso "Novo termo no glossário!".
+
+## Rejogar pula o que já foi acertado
+
+Depois de ver pelo menos um final, "Jogar" não repete no Round 1 as perguntas que a jogadora já acertou (em qualquer partida anterior).
+Os ids acertados ficam no aparelho (`prototipo-misoginia-acertos`) e não somem com "Jogar de novo". As perguntas puladas contam como aprendidas
+(barra de conhecimento e termo no glossário), saem da trilha de progresso com um marcador listrado e um aviso no topo da primeira pergunta
+explica o que foi pulado. As cenas de abertura (as da primeira pergunta) continuam aparecendo. Se todas as perguntas já foram acertadas, o jogo
+mostra a abertura, avisa e segue direto para o Round 2. A regra está em `pularDominadas`, no `motor.js`.

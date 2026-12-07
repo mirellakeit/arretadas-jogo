@@ -15,6 +15,8 @@ import iconeCadeado from "../assets/figma/cadeado.svg";
 import {
   criarEstado,
   iniciarRodada,
+  pularDominadas,
+  cenasDasPuladas,
   proximaFase,
   rodadaAtual,
   responderDiagnostica,
@@ -34,6 +36,39 @@ const CHAVE_SAVE =
 // Finais já vistos: ficam guardados à parte do save, para continuarem depois de "Jogar de novo".
 const CHAVE_FINAIS =
   "prototipo-misoginia-finais";
+
+// Perguntas do Round 1 já acertadas (em qualquer partida). Quem já viu algum final pula essas perguntas ao rejogar.
+const CHAVE_ACERTOS =
+  "prototipo-misoginia-acertos";
+
+function acertosAnteriores() {
+  try {
+    const lista = JSON.parse(
+      localStorage.getItem(
+        CHAVE_ACERTOS,
+      ) ?? "[]",
+    );
+    return Array.isArray(lista)
+      ? lista
+      : [];
+  } catch {
+    return [];
+  }
+}
+
+function registrarAcerto(id) {
+  const lista = acertosAnteriores();
+  if (lista.includes(id)) return;
+  lista.push(id);
+  try {
+    localStorage.setItem(
+      CHAVE_ACERTOS,
+      JSON.stringify(lista),
+    );
+  } catch {
+    /* sem armazenamento: o acerto só não fica registrado */
+  }
+}
 
 function finaisVistos() {
   try {
@@ -201,6 +236,7 @@ let estado = null; // estado do jogo (ver motor.js)
 let fase = null; // fase que está na tela
 let resolvida = false; // true quando a jogadora já respondeu a fase atual
 let duplaEscolhida = null;
+let aberturaPendente = null; // cenas das perguntas puladas, mostradas antes de seguir
 let cenasVistas = false; // as cenas (cutscenes) de abertura da fase já passaram?
 let perguntaVista = false; // Round 3: a amiga já fez a pergunta?
 
@@ -469,6 +505,30 @@ function comecar() {
     .classList.remove("estado-inicial");
   estado = criarEstado(conteudo);
   iniciarRodada(conteudo, estado);
+  aberturaPendente = null;
+  // Rejogando (já viu algum final): pula as perguntas do Round 1 que já acertou.
+  if (finaisVistos().length) {
+    const puladas = pularDominadas(
+      conteudo,
+      estado,
+      acertosAnteriores(),
+    );
+    const cenas = cenasDasPuladas(
+      conteudo,
+      estado,
+    );
+    if (puladas.length && cenas.length) {
+      aberturaPendente = [...cenas];
+      if (estado.fila.length === 0)
+        aberturaPendente.push({
+          imagem:
+            cenas[cenas.length - 1]
+              .imagem,
+          texto:
+            "Você já acertou todas as perguntas do Round 1 em outras partidas. Vamos direto para o Round 2.",
+        });
+    }
+  }
   fase = null;
   resolvida = true;
   duplaEscolhida = null;
@@ -637,6 +697,13 @@ function mostrarCenas(
 }
 
 function renderFase() {
+  if (aberturaPendente?.length) {
+    const lista = aberturaPendente;
+    aberturaPendente = null;
+    return mostrarCenas(lista, () =>
+      renderFase(),
+    );
+  }
   if (
     !cenasVistas &&
     fase.cenas?.length
@@ -727,10 +794,14 @@ function renderProgressoFases() {
             estado.fila.length,
         );
   const marcadores = fases.map(
-    (_, indice) => {
+    (item, indice) => {
       const numero = indice + 1;
-      const estadoMarcador =
-        numero < atual
+      const pulada = (
+        estado.puladas ?? []
+      ).includes(item.id);
+      const estadoMarcador = pulada
+        ? "pulada"
+        : numero < atual
           ? "concluida"
           : numero === atual
             ? "atual"
@@ -753,7 +824,11 @@ function renderProgressoFases() {
         fases.length,
       ),
       "aria-valuenow": String(atual),
-      "aria-valuetext": `Fase ${atual} de ${fases.length}`,
+      "aria-valuetext": `Fase ${atual} de ${fases.length}${
+        estado.puladas?.length
+          ? `, ${estado.puladas.length} já acertadas em outras partidas`
+          : ""
+      }`,
     },
     null,
     marcadores,
@@ -897,6 +972,27 @@ function cenaComImagem(
 
 // --- diagnóstica (Round 1): a definição é a pergunta; a jogadora escolhe o termo ---
 function renderDiagnostica() {
+  const puladas = estado.puladas ?? [];
+  if (
+    puladas.length &&
+    (estado.respondidasNaRodada ?? 0) === 0
+  ) {
+    const total = conteudo.fases.filter(
+      (f) =>
+        f.rodada === fase.rodada &&
+        f.tipo === "diagnostica",
+    ).length;
+    cena.append(
+      criar(
+        "p",
+        {
+          class: "aviso-puladas",
+          role: "status",
+        },
+        `Você já acertou ${puladas.length} de ${total} perguntas em partidas anteriores. Pulamos essas, e os termos já estão no seu glossário.`,
+      ),
+    );
+  }
   cena.append(
     criar(
       "div",
@@ -936,6 +1032,7 @@ function onDiagnostica(termo) {
       fase,
       termo,
     );
+  if (acertou) registrarAcerto(fase.id);
   // A explicação aparece sempre, acertando ou errando, e o termo vai para o glossário.
   const abertura = acertou
     ? "Isso mesmo! "
@@ -1627,6 +1724,7 @@ function mostrarFinal() {
 
 function recomecar() {
   localStorage.removeItem(CHAVE_SAVE);
+  aberturaPendente = null;
   estado = null;
   fase = null;
   resolvida = false;

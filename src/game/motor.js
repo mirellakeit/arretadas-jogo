@@ -73,6 +73,58 @@ export function iniciarRodada(
     : [];
 }
 
+// Ao rejogar (quem já viu algum final), as perguntas do Round 1 que a jogadora já acertou em
+// partidas anteriores são puladas: saem da fila e contam como aprendidas (barra de conhecimento
+// e termo no glossário). As cenas de abertura dessas fases não somem: veja cenasDasPuladas.
+// "dominadas" é a lista de ids de fases acertadas antes (guardada à parte do save, no main.js).
+export function pularDominadas(
+  conteudo,
+  estado,
+  dominadas = [],
+) {
+  const rodada = rodadaAtual(
+    conteudo,
+    estado,
+  );
+  estado.puladas = [];
+  if (!rodada) return estado.puladas;
+  for (const id of estado.fila) {
+    const fase = conteudo.fasesPorId[id];
+    if (
+      fase?.tipo !== "diagnostica" ||
+      !dominadas.includes(id)
+    )
+      continue;
+    estado.puladas.push(id);
+    estado.conhecimento += 1;
+    if (
+      !estado.diario.includes(
+        fase.termoCorreto,
+      )
+    )
+      estado.diario.push(
+        fase.termoCorreto,
+      );
+  }
+  estado.fila = estado.fila.filter(
+    (id) => !estado.puladas.includes(id),
+  );
+  return estado.puladas;
+}
+
+// Cenas (cutscenes) das fases puladas, na ordem. O jogo as mostra antes de seguir,
+// para a história de abertura não se perder.
+export function cenasDasPuladas(
+  conteudo,
+  estado,
+) {
+  return (estado.puladas ?? []).flatMap(
+    (id) =>
+      conteudo.fasesPorId[id]?.cenas ??
+      [],
+  );
+}
+
 // Conta uma fase respondida (no jogo todo e na rodada atual).
 function registrarResposta(estado) {
   estado.contador += 1;

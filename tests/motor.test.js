@@ -5,7 +5,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import {
   criarEstado, iniciarRodada, proximaFase, responderDiagnostica,
-  responderFase, responderConversa, calcularFinal,
+  responderFase, responderConversa, calcularFinal, pularDominadas, cenasDasPuladas,
 } from '../src/game/motor.js';
 import { carregarJogo, salvarJogo } from '../src/game/salvamento.js';
 
@@ -252,4 +252,26 @@ test('uma resposta pode agendar vários ecos, e um eco de rodada só aparece nel
   assert.equal(proximaFase(c, e).id, 'c');          // rodada 2 começa; o eco dela ainda espera 1 fase
   responderFase(c, e, c.fasesPorId.c, { texto: 'w', efeitos: {}, resultado: '' });
   assert.equal(proximaFase(c, e).id, 'eco-r2');
+});
+
+test('rejogar: pergunta já acertada sai da fila, conta como aprendida e mantém as cenas', () => {
+  const c = conteudoDeExemplo();
+  c.fasesPorId.diag.cenas = [{ imagem: '/x.webp', texto: 'abertura' }];
+  const e = criarEstado(c);
+  iniciarRodada(c, e);
+  const puladas = pularDominadas(c, e, ['diag']);
+  assert.deepEqual(puladas, ['diag']);
+  assert.equal(e.conhecimento, 1);
+  assert.ok(e.diario.includes('gaslighting'));
+  assert.deepEqual(e.fila, []);
+  assert.equal(cenasDasPuladas(c, e).length, 1);
+});
+
+test('rejogar: sem acertos anteriores nada é pulado', () => {
+  const c = conteudoDeExemplo();
+  const e = criarEstado(c);
+  iniciarRodada(c, e);
+  assert.deepEqual(pularDominadas(c, e, []), []);
+  assert.equal(e.conhecimento, 0);
+  assert.deepEqual(e.fila, ['diag']);
 });
